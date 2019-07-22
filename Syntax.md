@@ -61,6 +61,10 @@ inv {
       unready {
       }
    }
+
+   // Define a Closure when Inv object has been processed completely - to the pool's knowledge.
+   ready {
+   }  
 }
 ```
 
