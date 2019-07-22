@@ -3,15 +3,17 @@ Welcome to the INV wiki!
 Inv stands for "Intertwined Network Valuables". Implemented in Groovy, it allows to connect all your operating systems, middleware, applications and tools together. These are _Network Valuables_.
 
 ## Why ?
-At the current pace new tools and frameworks releases, there's always a gap between your existing infrastructure what's coming next. So, for different needs or requirements you need to balance a lot of different iteration of technologies into your ecosystem.
-Indeed, there's no big deal seeing a business using AS/400 with some C++/C# for fatclients with Java Web/Webservices using Websphere version 7, 8 and 9 simultaneously. The real matter is not "what" since it evolves with new needs and exceptions from your clients. The matter is _how_, and even, _how efficiently_. How efficiently you do manage your ecosystem will impact directly your ability to surpass expectations. 
+At the current pace new tools and frameworks releases, there's always a gap between your existing infrastructure and what's the new trendy thing out there. Obviously, rewriting your whole ecosystem is not always (and rarely) a good idea - it costs too much and you may lose key features that are critical, but not common to everyone. Thus, to make a good use of new technologies with an existing ecosystem, you start recycling and segregating processes in an attempt to make it "new-ish". There's no big deal having a business using AS/400 with some C++/C# for fatclients with Java Web/Webservices using Websphere version 7, 8 and 9 simultaneously. It is completely acceptable. You do evolve as your clients needs, so is your ecosystem.
 
-Imagine renovating your bathroom (old-to-new) with your grands tool's, your parent's tools and your own tools. Some require force, some wired electricity and other works on battery. There are different brands, different types. Some are nearly new and others on the edge to the bin. Then, your significant other tells you "Honey, you have 3 weeks to complete this sprint including the user story "destroy bathroom" and  "clean everything" and "put it back together, but nicer and 'new-er'" feature." To yourself, "But I don't even know what's working, what's not, how it used to work, who used it, ..." 
+The real matter is not "what", it is _how_, and even, _how efficiently_. How efficiently you do manage your ecosystem will impact directly your ability to surpass expectations in a reasonable timeframe. 
 
-Yep, we all have been thru this once in our programming life. Hopefully (or not), our story does not end here.
+## "But I only have two hands!"
+Imagine renovating your bathroom (old-to-new) with your grands tool's, your parent's tools and your own tools. Some require physical force, some wired electricity and other works on battery. There are different brands, different types. Some are nearly new and others are almost in the trash. Then, your significant other tells you "Honey, you have 3 weeks to complete this sprint including the user story "destroy bathroom" and  "clean everything" and "put it back together, but nicer and 'new-er'"-feature." You may ask yourself "But I don't even know what's working, what's not, how it used to work, who used it, ...". Sadly, it is really common. Yep, we all have been thru this once in our programming life. 
 
-After our 3 weeks, exhausted, disappointed, stressed and satisfied you did achieve a good result in the end, you came to the conclusion that "it's the last time, I mean, really the last time". "We need to automate, script or whatever this thing. " And, with a magical input "Everything's will be ready in an instant".
+After our 3 weeks, exhausted, stressed, but satisfied you did achieve positive results at the end with your new knowledge, you bring yourself to this conclusion: "It is the last time, I mean, really the last time I feel like this. I will automate, script or whatever this thing. ". With all your motivation to make a difference this time, you stumble a common principle in automation : responsibility.
 
+You can't script all the process at once. You do not know everything of it. It could even be someone else's job. Also, it could require maintenance from those parties, but since it is your scripts, how could they efficiently make them evolve. This is also a core component of the DevOps principles. How do we draw the line between the user (dev) and the knowledge keeper (ops) ?
+ 
 This is where Inv comes into the play.
 
 ## What ?
