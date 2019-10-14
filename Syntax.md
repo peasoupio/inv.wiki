@@ -64,7 +64,11 @@ inv {
 
    // Define a Closure when Inv object has been processed completely - to the pool's knowledge.
    ready {
-   }  
+   }
+
+   // Define a new step which block until previous requires and broadcasts are met. See this as a 'wait'
+   step {
+   }
 }
 ```
 
