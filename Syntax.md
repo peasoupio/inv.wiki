@@ -4,7 +4,8 @@ Here you can see how you can write Groovy script using Inv commands
 // Creates a new Inv object into the pool
 inv { 
 
-   // Define the name of our new Inv object. *Required*
+   // Define the name of our new Inv object. Defaults to Script name
+   // Per example "MyInv.groovy" -> MyInv OR "MyInv/inv.groovy" -> "MyInv"
    name "string" 
 
    // Define a requirement statement. Each requirement allows to specify a Network Valuable (here it is "MyInvNetworkValuable"). Also, it allows to attach a unique ID. It supports objects (as int, String, ...) and also Map object. By default, identifier "undefined" is set.
@@ -27,7 +28,7 @@ inv {
           // Allows to execute a response method as if we were the owner.
           // It is pretty useful for giving requirements or broadcasts to others.
           impersonate response.myMethod now // Execute response.myMethod now
-          impersonate response.myMethod with "params" // Execute response.myMethod with the parameter(s) "params" (a String reference, but it can be anything)
+          impersonate response.myMethod withArgs "params" // Execute response.myMethod with the parameter(s) "params" (a String reference, but it can be anything)
       } 
 
       // Define a Closure when requirement statement is not fulfill
@@ -55,10 +56,6 @@ inv {
           // It allows to return responses to any requirement statement (see above).
           // Here, our response is "my-response", but it could be anything from an Object inside or outside your project.  
           return "my-response"
-      } 
-
-      // Define a Closure when broadcast statement cannot be process.
-      unready {
       }
    }
 
