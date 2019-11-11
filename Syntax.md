@@ -20,6 +20,10 @@ inv {
       id myObject // Sets identifier with an object reference
       id myMap // Sets identifier with a Map object reference
 
+      unbloatable Boolean // Indicates if this requirement is allow to unbloat if nothing else is resolvable
+
+      defaults Boolean // Indicates if this requirement uses the default call of the matching broadcast. Is "true" by default
+  
       // Define a Closure when requirement statement is fulfill
       resolved { 
           response // An object reference from the Network Valuable who resolved the requirement. This reference contains data and/or methods passed from the Network Valuable. There is no data type - it is completely generic.
@@ -54,8 +58,13 @@ inv {
       // Define a Closure when broadcast statement can process.
       ready { 
           // It allows to return responses to any requirement statement (see above).
-          // Here, our response is "my-response", but it could be anything from an Object inside or outside your project.  
+          // Here, our response is "my-response", but it could be anything from an Object inside or outside your project.          
           return "my-response"
+          return new MyObject()
+          return [:]
+          
+          // NOTE : A "$" named closure inside the returned object is considered the default call. The default call is raised each time a requirement is matched with this broadcast
+
       }
    }
 
