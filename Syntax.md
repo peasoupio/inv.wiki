@@ -6,7 +6,10 @@ inv {
 
    // Define the name of our new Inv object. Defaults to Script name
    // Per example "MyInv.groovy" -> MyInv OR "MyInv/inv.groovy" -> "MyInv"
-   name "string" 
+   name "String"
+
+   // Define the path for this Inv. The parent folder of the physical file is the default value.
+   path "String"
 
    // Define a requirement statement. Each requirement allows to specify a Network Valuable (here it is "MyInvNetworkValuable"). Also, it allows to attach a unique ID. It supports objects (as int, String, ...) and also Map object. By default, identifier "undefined" is set.
    require inv.MyInvNetworkValuable // Identifier is "undefined" (String)
