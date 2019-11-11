@@ -29,11 +29,12 @@ inv {
           response // An object reference from the Network Valuable who resolved the requirement. This reference contains data and/or methods passed from the Network Valuable. There is no data type - it is completely generic.
           resolvedBy  // A String reference from the Network Valuable who resolved the requirement. This reference contains the name of the Network Valuable.  
           
-          // NOTE: Closures and properties inside "response" are available at the top-level here. Which means those call the same thing:
+          /* NOTE: Closures and properties inside "response" are available at the top-level here. Which means those call the same thing:
                    response.myClosure()
                    myClosure()
 
                    The top-level call (here myClosure()) already resolves inner broadcasts and requirements.
+          */
                    
       } 
 
