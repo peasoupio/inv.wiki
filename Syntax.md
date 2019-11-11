@@ -29,10 +29,12 @@ inv {
           response // An object reference from the Network Valuable who resolved the requirement. This reference contains data and/or methods passed from the Network Valuable. There is no data type - it is completely generic.
           resolvedBy  // A String reference from the Network Valuable who resolved the requirement. This reference contains the name of the Network Valuable.  
           
-          // Allows to execute a response method as if we were the owner.
-          // It is pretty useful for giving requirements or broadcasts to others.
-          impersonate response.myMethod now // Execute response.myMethod now
-          impersonate response.myMethod withArgs "params" // Execute response.myMethod with the parameter(s) "params" (a String reference, but it can be anything)
+          // NOTE: Closures and properties inside "response" are available at the top-level here. Which means those call the same thing:
+                   response.myClosure()
+                   myClosure()
+
+                   The top-level call (here myClosure()) already resolves inner broadcasts and requirements.
+                   
       } 
 
       // Define a Closure when requirement statement is not fulfill
@@ -63,7 +65,7 @@ inv {
           return new MyObject()
           return [:]
           
-          // NOTE : A "$" named closure inside the returned object is considered the default call. The default call is raised each time a requirement is matched with this broadcast
+          // NOTE: A "$" named closure inside the returned object is considered the default call. The default call is raised each time a requirement is matched with this broadcast
 
       }
    }
