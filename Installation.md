@@ -1,0 +1,96 @@
+## Pre-generated packages
+All available here: https://github.com/peasoupio/inv/releases.
+Here is an example how to extract:
+```tar -xvf inv-#.tar.gz```  
+Executables are located at ${extract_location}/bin.
+Confirmed supported OS'es:  
+1. Windows 7 and up
+2. Linux
+3. Unix (Freebsd)
+4. MacOS
+
+These are the available options:
+```
+Inv.
+
+Usage:
+  inv load [-x] [-e <label>] <pattern>...
+  inv scm [-x] <scmFiles>...
+  inv delta <base> <other>
+  inv graph (plain|dot) <base>
+  inv web [-x]
+  
+Options:
+  load         Load and execute INV files.
+  scm          Load and execute SCM files.
+  delta        Generate delta between two run files.
+  graph        Generate a graph representation.
+  web          Start the web interface.
+  -x --debug   Debug out. Excellent for troubleshooting.
+  -e --exclude Exclude files from loading.
+  -h --help    Show this screen.
+  
+Parameters:
+  <label>      Label not to be included in the loaded file path
+  <pattern>    An Ant-compatible file pattern
+               (p.e *.groovy, ./**/*.groovy, ...)
+               Also, it is expandable using a space-separator
+               (p.e myfile1.groovy myfile2.groovy)
+  <scmFiles>   The SCM file location
+  <base>       Base file location
+  <other>      Other file location
+  plain        No specific output structure
+  dot          Graph Description Language (DOT) output structure
+```
+
+## Maven
+```
+<dependency>
+    <groupId>io.peasoup</groupId>
+    <artifactId>inv</artifactId>
+    <version>0.5-beta-SNAPSHOT</version>
+</dependency>
+```
+(NOTE : Snapshots need to be downloaded from this repository: https://oss.sonatype.org/content/repositories/snapshots/) 
+
+## Docker
+Dockerhub page: https://hub.docker.com/repository/docker/peasoupio/inv
+
+This how you would call Inv using Docker: 
+```
+~/Dockerfile
+
+FROM peasoupio/inv:0.5-beta-SNAPSHOT
+ENV INV_HOME /invfiles
+
+ADD ./my-inv-script-file /invfiles/
+ADD ./my-inv-script-file2 /invfiles/
+
+ENTRYPOINT ["inv", "load", *"]
+```
+NOTE: The Inv docker image exposes the same options as the pre-generated packages
+
+## Using INV
+### By default
+ 
+
+### Inside a Java application
+This how you would call Inv from inside a Java/Groovy application:  
+###### MyJavaClass.java
+```java
+import io.peasoup.inv.InvHandler;
+import io.peasoup.inv.InvInvoker;
+
+import java.io.File;
+
+public class MyJavaClass {
+
+    void startInv() {
+        InvExecuter executor = new InvExecutor();
+        InvInvoker.invoke(new InvHandler(executer), new File("my-inv-script-file"));
+    
+        // Does the actual processing
+        executor.execute();
+    }
+}
+```

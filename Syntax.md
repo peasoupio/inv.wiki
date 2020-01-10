@@ -1,87 +1,544 @@
-Here you can see how you can write Groovy script using Inv commands
+*INV*'s has its own DSL using the *Groovy* framework.  
+
+#### INV file
+This is the syntax for implementing an *INV*:  
 ```groovy
+inv {
 
-// Creates a new Inv object into the pool
-inv { 
+    /*
+        Define the name of the new INV object. Defaults to Script name
+    
+        @required
+        @type String
+        @default Current file name. Per example filename "MyInv.groovy" would give "MyInv" and
+                 "MyInv/inv.groovy" would result "MyInv"
+    */
+    name "MyName"
 
-   // Define the name of our new Inv object. Defaults to Script name
-   // Per example "MyInv.groovy" -> MyInv OR "MyInv/inv.groovy" -> "MyInv"
-   name "String"
+    /*
+        Define the path for this Inv. The parent folder of the physical file is the default value.
+        
+        @optional
+        @type String
+        @default None, value required
+    */
+    path "./my/path/..."
 
-   // Define the path for this Inv. The parent folder of the physical file is the default value.
-   path "String"
+    /*
+        Define a shorthand broadcast statement. 
+        Each broadcast needs a *name* (below it's "MyInvNetworkValuable").
+        Also, it allows to associate a unique identifier.  
+        
+        @optional
+        @type Object
+        @default None, value required
+    
+        @param id
+            Sets the unique identifier.             
+    
+            @type Object, Map
+            @default By default, identifier uses the String "undefined".
+    */
+    broadcast inv.MyInvNetworkValuable
+    broadcast inv.MyInvNetworkValuable("myFirstId")
+    broadcast inv.MyInvNetworkValuable(myId: 1)
 
-   // Define a requirement statement. Each requirement allows to specify a Network Valuable (here it is "MyInvNetworkValuable"). Also, it allows to attach a unique ID. It supports objects (as int, String, ...) and also Map object. By default, identifier "undefined" is set.
-   require inv.MyInvNetworkValuable // Identifier is "undefined" (String)
-   require inv.MyInvNetworkValuable(myObject) // Identifier is a reference to an object
-   require inv.MyInvNetworkValuable(myMap) // Identifier is a reference to a Map
+    /*
+        Define a broadcast statement using specific options and events
+        It is a sub option of the shorthanded broadcast statement.
+    
+        @type Object
+        @default None, value required
+    */
+    broadcast inv.MyInvNetworkValuable using {
+    
+        /*
+            Same as the shorthanded version using the syntax 'inv.MyName(myId)', but does not have a default value.
+            
+            @optional
+            @type Object, Map
+            @default None, value required
+        */
+        id "String"
+        id myMap
+        
+        /* 
+            Define a callback when a broadcast is ready to process.
+            It allows to return a response to any requirement statement (see below).
+            
+            Per example, you could return :
+                ready  {
+                    return [
+                        myProperty: "foo",
+                        myMethod: { "bar" }
+                    ]
+                }
+                      
+            To define a default callback upon resolution on the REQUIRE side, use the method name '$'.
+            Per example:
+                ready {
+                    return [
+                        $: { println "foobar" }
+                    ] 
+                }
+            In other words, each time a requirement statement is met with this broadcast, 'println "foobar"' will be raised.
 
-   // Define a requirement statement using specific options and events
+            REALLY IMPORTANT:
+                Upon calling a method from the response, EVERY broadcast or require made are assigned to
+                the callee INV and not to this one.
+                In other words, each response methods define here are DELEGATED to its callee.
+    
+            @optional
+            @type Closure
+            @default None, value required
+            @return A Map object. Null is allowed.
+        */
+        ready { 
+            // Your code here...
+        }
+    }
+
+    /*
+        Define a shorthand requirement statement. 
+        Each requirement needs a *name* (below it's "MyInvNetworkValuable").
+        Also, it allows to associate a unique identifier.  
+        
+        @optional
+        @type Object
+        @default None, value required
+    
+        @param id
+            Sets the unique identifier.             
+    
+            @type Object, Map
+            @default By default, identifier uses the String "undefined".
+    */
+    require inv.MyInvNetworkValuable
+    require inv.MyInvNetworkValuable("myFirstId")
+    require inv.MyInvNetworkValuable(myId: 1)
+
+    /*
+        Define a requirement statement for which the broadcast "response" is automatically referenced by 
+        a property (below it is "$myResponse").
+        It is a sub option of the require statement.
+        The property is available in the NEXT scope. This includes step().
+        Will work:
+            require inv.Something into '$something'
+            broadcast inv.Else using {
+                ready {
+                    $something...
+                }
+            }
+        Will NOT work:
+            require inv.Something into '$something'
+            require inv.Else($something...)
+
+        By convention, you should add "$" before the name. 
+    
+        @optional
+        @type String
+        @default None, value required
+    */ 
+    require inv.MyInvNetworkValuable into "$myResponse"
+
+    /*
+        Define a requirement statement using specific options and events
+        It is a sub option of the shorthanded require statement.
+    
+        @type Object
+        @default None, value required
+    */
    require inv.MyInvNetworkValuable using {
+    
+        /*
+            Same as the shorthanded version using the syntax 'inv.MyName(myId)', but does not have a default value.
+            
+            @optional
+            @type Object, Map
+            @default None, value required
+        */
+        id "String"
+        id myMap
+    
+        /*
+            Indicates if this requirement is allowed to unbloat.
+            By default, false.
 
-      id "String" // Sets identifier with a String reference
-      id myObject // Sets identifier with an object reference
-      id myMap // Sets identifier with a Map object reference
+            Unbloat occurs when no statements matches the requirement statement.  
+            It is an attempt to "unbloat" and keep on the work.
+            Usually, only 'non-vital' OR omnipresent requirements should be unbloatable. Per example: an Artifact.            
 
-      unbloatable Boolean // Indicates if this requirement is allow to unbloat if nothing else is resolvable
-
-      defaults Boolean // Indicates if this requirement uses the default call of the matching broadcast. Is "true" by default
+            @optional
+            @type Boolean
+            @default None, value required
+        */
+        unbloatable Boolean
+    
+        /*
+            Indicates if this requirement statement uses the default call of the matching broadcast. 
+            By default, true.
+    
+            You would want to disable defaults in case a where a broadcast response covers multiple contexts in which you would consumes specific files.
+            Per example:
+                inv.MyGenericBroadcast using {
+                    ready {[
+                        $: {
+                            return path.listFiles() <---
+                        }   
+                    ]}
+                }
+            
+            @optional
+            @type Boolean
+            @default None, value required
+        */
+        defaults Boolean
   
-      // Define a Closure when requirement statement is fulfill
-      resolved { 
-          response // An object reference from the Network Valuable who resolved the requirement. This reference contains data and/or methods passed from the Network Valuable. There is no data type - it is completely generic.
-          resolvedBy  // A String reference from the Network Valuable who resolved the requirement. This reference contains the name of the Network Valuable.  
-          
-          /* NOTE: Closures and properties inside "response" are available at the top-level here. Which means those call the same thing:
-                   response.myClosure()
-                   myClosure()
+        /*
+            Define a callback when requirement statement is met.
+            
+            Within the callback, property 'response' and 'resolvedBy' is available.        
+            response: An object reference to methods and/or properties made available by the matching broadcast statement. 
+            resolvedBy: The name of the matching broadcast.
+        
+            Upon calling a method from a response, EVERY broadcast or require made are assigned to THIS INV and not from the matching broadcast.
+            In other words, each response methods DELEGATE it's context ot its consumer.
 
-                   The top-level call (here myClosure()) already resolves inner broadcasts and requirements.
-          */
-                   
-      } 
+            NOTE: Methods and properties inside "response" are available at the top-level too. 
+                  Per example, both calls are valid (if broadcast returned a 'myClosure' method):
+                       response.myClosure()
+                       myClosure()
 
-      // Define a Closure when requirement statement is not fulfill
-      unresolved {
-      }
-   }
+            @optional
+            @type Closure
+            @default None, value is required
+        */
+        resolved { 
+            // Your code...          
+        } 
 
-   // Define a requirement statement which the "response" is automatically referenced by a variable (here it is "$variable"). A good practice is to add "$" before the name. The variable is available in the current scope (and child scopes) ONLY when requirement statement is fulfill. 
-   require inv.MyInvNetworkValuable into "$variable"
+        /*
+            Define a callback when a requirement statement is NOT met AND is unbloatable.
 
-   // Define a broadcast statement. Each broadcast allows to specify a Network Valuable (here it is "MyInvNetworkValuable2"). Also, it allows to attach a unique ID. It supports objects (as int, String, ...) and also Map object. By default, identifier "undefined" is set.
-   broadcast inv.MyInvNetworkValuable2 // Identifier is "undefined" (String)
-   broadcast inv.MyInvNetworkValuable2(myObject) // Identifier is a reference to an object
-   broadcast inv.MyInvNetworkValuable2(myMap) // Identifier is a reference to a Map
+            @optional
+            @type Closure
+            @default None, value is required
+        */
+        unresolved {
+            // Your code here...
+        }
+    }
 
-   // Define a broadcast statement using specific options and events
-   broadcast inv.MyInvNetworkValuable using {
+    /*
+        Define a callback when the INV is at the beginning of the sequencing process.
+    
+        @optional
+        @type Closure
+        @default None, value required
+    */
+    ready {
+        // Your code here...
+    }
 
-      id "String" // Sets identifier with a String reference
-      id myObject // Sets identifier with an object reference
-      id myMap // Sets identifier with a Map object reference
+    /*
+        Define a new step which act as a "group wait".
+        It is raises only when ALL previous statement (require or broadcast) are met.
+    
+        It is a way to generate dynamic statement using previous statement responses.
 
-      // Define a Closure when broadcast statement can process.
-      ready { 
-          // It allows to return responses to any requirement statement (see above).
-          // Here, our response is "my-response", but it could be anything from an Object inside or outside your project.          
-          return "my-response"
-          return new MyObject()
-          return [:]
-          
-          // NOTE: A "$" named closure inside the returned object is considered the default call. The default call is raised each time a requirement is matched with this broadcast
-
-      }
-   }
-
-   // Define a Closure when Inv object has been processed completely - to the pool's knowledge.
-   ready {
-   }
-
-   // Define a new step which block until previous requires and broadcasts are met. See this as a 'wait'
-   step {
-   }
+        @optional
+        @type Closure
+        @default None, value required
+    */
+    step {
+        // Your code here...
+    }
 }
 ```
+For more examples, check [here](src/main/example)
 
-For more examples, check https://github.com/peasoupio/inv/tree/master/src/main/example.
+#### SCM file
+This is the syntax for implementing an *SCM*:
+```groovy
+scm {
+
+    /*
+        Define the name of the new SCM object.
+
+        name is accessible within hooks and ask statement by inserting ${name}
+        Per example: 
+            hooks {
+                init "echo 'What's me ${name}?'"
+            }
+    
+        @required
+        @type String
+        @default None, value required
+    */
+    name "MyName"
+
+    /*
+        Define the path for this SCM.
+        Path CAN be not existing upon processing, but it acts as flag to indicate which hook to process.
+
+        If path is not existent, "init" is called.
+        If path is existent, "update" is called.
+
+        path is accessible within hooks and ask statement by inserting ${path}
+        NOTE: ${path} is an instance of java.io.File, not String
+        Per example: 
+            hooks {
+                init "mkdir ${path.absolutePath}"
+            }
+                
+
+        @require
+        @type String
+        @default None, value required
+    */
+    path "./my/path/..."
+    
+    /*
+        Define the source access point.
+        It can be the git http or ssh address, same thing for SVN and the other SCM tool.
+
+        src is accessible within hooks and ask statement by inserting ${src}
+        Per example: 
+            hooks {
+                init "git clone ${src}"
+            }
+
+        @optional
+        @type String
+        @default None, value required
+    */
+    src "http://...."
+
+    /*
+        Define the entry point(s) for this SCM.
+        When "init" hook is completed successfully, entry point files are expected to be available in the path filesystem.
+        Entry point, with the path (see above), the full path for INV to process INV files.
+
+        entry support multiple lines for multiple entry points.
+        Empty lines are skipped.
+        Per example:
+        entry '''
+Entry1.groovy
+Entry2.groovy
+'''
+
+        entry is accessible within hooks and ask statement by inserting ${entry}
+        NOTE: ${path} is an instance of Collection<String>, not String
+        Per example: 
+            hooks {
+                init "echo 'my entry is ${entry[0]}'"
+            }
+
+        @optional
+        @type String
+        @default None, value required
+    */
+    entry "inv.groovy"
+    entry """
+entry1.groovy
+entry2.groovy
+"""
+    /*
+        Define the hooks commands execution timeout threshold in milliseconds.
+        By default, timeout is 60000.
+
+        timeout is accessible within hooks and ask statement by inserting ${timeout}
+        Per example: 
+            hooks {
+                init "timeout ${timeout} ..."
+            }
+
+        @optional
+        @type Integer
+        @default None, value required
+    */
+    timeout 30000
+
+    /*
+        Define the ask statement for this SCM.
+        It allows to predefine questions for the end-user upon using this SCM.
+        
+        It is quite useful when you want the user to choose the source and target branch during hook's init.
+
+        INV Composer uses this statement durant the Configure step.
+
+        @optional
+        @type Closure
+        @default None, value required
+    */
+    ask {
+    
+        /*
+            Define a parameter to the SCM.
+            Upon resolution by the end-user, each resolved parameter is available inside hooks
+
+
+            Per example:
+                ask {
+                    parameter "source", "Source branch", [defaultValue: "master"]
+                    parameter "target", "Source branch"
+                }
+                hooks {
+                    init """
+git clone -b ${source} ${src}
+git checkout -b ${target}
+git push ${target}:${target} 
+                }
+            This is a simple implementation on how we could handle source and target branches during hook's init.
+
+            @param parameterName
+                Sets the parameter's name.             
+                This is the name you would use within hooks.
+        
+                @required
+                @type String
+                @default None, value required
+
+            @param usage
+                Sets the usage text.             
+        
+                @required
+                @type String
+                @default None, value required
+
+            @param Map Options of this parameter
+    
+                @option defaultValue
+                    Sets the default value for the parameter.             
+            
+                    @optional
+                    @type String
+                    @default None, value required
+
+               @option required
+                    Indicates this parameter MUST have a valid value
+                    By default, false.             
+            
+                    @optional
+                    @type Boolean
+                    @default None, value required
+    
+                @option staticValues
+                    Sets static values for this parameter.
+                    
+                    Per example:
+                        ask {
+                            parameter "myArrayValues", "This is a static array of values", [
+                                staticValues: ["value1", "value2"]
+                            ]
+                        }
+                    In this case, the user would be offered with two values "value1" and "value2.
+    
+                    @optional
+                    @type List<String>
+                    @default None, value required
+    
+                @option commandValues
+                    Sets values to be resolved by command(s).
+    
+                    Per example: 
+                        ask {
+                            parameter "source", "Select the source branch", [
+                                defaultValue: "master", 
+                                commandValues: "git ls-remote ${src}"
+                            ]
+                        }
+                    In this case, INV would execute "git ls-remote ${src}" (see how we reuse ${src}). 
+                    NOTE: This command list remote branches for a git repository.
+        
+                    Multiple lines are not recommended.
+            
+                    @optional
+                    @type String
+                    @default None, value required
+    
+                @option commandFilter
+                    Sets the Regex filter for the values parameter (see above) if it's in "command mode".
+                    The regex can have only ONE capture group.
+                    
+                    Per example (same as above, plus filter): 
+                        ask {
+                            parameter "source", "Select the source branch", [
+                                defaultValue: "master", 
+                                commandValues: "git ls-remote ${src}", 
+                                commandFilter: /.*refs\/((?:heads|tags).*)/
+                            ]
+                        }
+                    In this case, the regex /.*refs\/((?:heads|tags).*)/ is applied to EACH lines resulting the command 
+                    NOTE: This Regex remove leading characters and capture a simplified branch name. 
+            
+                    @optional
+                    @type Regular Expression
+                    @default None, value required
+
+        */
+        parameter "command", "description", "defaultValue", "values", "filter"
+        parameter "command", "description", "defaultValue", [values], "filter"
+    }
+
+    /*
+        Define a hook statement.
+        This statement allows to define String commands for events during the processing of this SCM.
+
+        @required
+        @type Closure
+        @default None, value required
+    */
+    hooks {
+        
+        /*
+            Defines the init event commands for this SCM.
+            It handles single or multiple lines of commands.
+
+            It is raises when path (or ${path), see above) DOES NOT EXIST on the filesystem.
+            Before raising this event, path is created.
+            Commands are executed within that path.
+
+            Per example:
+                hooks {
+                    init """
+git clone ${src}
+"""
+                }
+
+            IMPORTANT: If the exitValue is not 0, path folder is DELETED.
+
+            Multiple lines are HIGHLY recommended.
+
+            @required
+            @type String
+            @default None, value required
+        */
+        init """
+"""
+
+        /*
+            Defines the update event commands for this SCM.
+            It handles single or multiple lines of commands.
+    
+            It is raises when path (or ${path), see above) EXISTS on the filesystem.
+            Commands are executed within that path.
+
+            Multiple lines are HIGHLY recommended.
+
+            Per example:
+                hooks {
+                    update """
+git pull
+"""
+                }
+
+            @optional
+            @type String
+            @default None, value required
+        */
+        update """
+"""
+    }
+}
+``` 
