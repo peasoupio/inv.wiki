@@ -1,5 +1,3 @@
-## Installation
-
 ### Prerequisites  
 JDK 8 or higher
 
@@ -8,6 +6,7 @@ JDK 8 or higher
 All available here: https://github.com/peasoupio/inv/releases.
 Here is an example how to extract:
 ```tar -xvf inv-#.tar.gz```  
+  
 Executables are located at ${extract_location}/bin.
 Confirmed supported OS'es:  
 1. Windows 7 and up
@@ -50,7 +49,7 @@ Parameters:
 ```
 
 ### Maven
-```
+```xml
 <dependency>
     <groupId>io.peasoup</groupId>
     <artifactId>inv</artifactId>
@@ -62,10 +61,9 @@ Parameters:
 ### Docker
 Dockerhub page: https://hub.docker.com/repository/docker/peasoupio/inv
 
-This how you would call Inv using Docker: 
-```
-~/Dockerfile
-
+This how you would call Inv using Docker:
+###### Dockerfile 
+```docker
 FROM peasoupio/inv:0.5-beta-SNAPSHOT
 ENV INV_HOME /invfiles
 
