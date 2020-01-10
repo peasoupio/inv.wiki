@@ -1,4 +1,10 @@
-## Pre-generated packages
+## Installation
+
+### Prerequisites  
+JDK 8 or higher
+
+### Pre-generated packages
+
 All available here: https://github.com/peasoupio/inv/releases.
 Here is an example how to extract:
 ```tar -xvf inv-#.tar.gz```  
@@ -43,7 +49,7 @@ Parameters:
   dot          Graph Description Language (DOT) output structure
 ```
 
-## Maven
+### Maven
 ```
 <dependency>
     <groupId>io.peasoup</groupId>
@@ -53,7 +59,7 @@ Parameters:
 ```
 (NOTE : Snapshots need to be downloaded from this repository: https://oss.sonatype.org/content/repositories/snapshots/) 
 
-## Docker
+### Docker
 Dockerhub page: https://hub.docker.com/repository/docker/peasoupio/inv
 
 This how you would call Inv using Docker: 
@@ -70,11 +76,11 @@ ENTRYPOINT ["inv", "load", *"]
 ```
 NOTE: The Inv docker image exposes the same options as the pre-generated packages
 
-## Using INV
-### By default
- 
+### Using INV
+#### By default
+Visit [here](wiki/Quick-example) for a complete and simple example on how to use *INV* using *Groovy*. 
 
-### Inside a Java application
+#### Inside a Java application
 This how you would call Inv from inside a Java/Groovy application:  
 ###### MyJavaClass.java
 ```java

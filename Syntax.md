@@ -255,7 +255,7 @@ inv {
     }
 }
 ```
-For more examples, check [here](src/main/example)
+For more examples, check [here](https://github.com/peasoupio/inv/tree/master/src/main/example)
 
 #### SCM file
 This is the syntax for implementing an *SCM*:
@@ -541,4 +541,5 @@ git pull
 """
     }
 }
-``` 
+```
+For more examples, check [here](https://github.com/peasoupio/inv/tree/release/0.5-beta/src/main/example/web/scms) 
