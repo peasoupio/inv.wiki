@@ -417,19 +417,19 @@ git push ${target}:${target}
 
                @option required
                     Indicates this parameter MUST have a valid value
-                    By default, false.             
+                    By default, true.             
             
                     @optional
                     @type Boolean
                     @default None, value required
     
-                @option staticValues
+                @option values
                     Sets static values for this parameter.
                     
                     Per example:
                         ask {
                             parameter "myArrayValues", "This is a static array of values", [
-                                staticValues: ["value1", "value2"]
+                                values: ["value1", "value2"]
                             ]
                         }
                     In this case, the user would be offered with two values "value1" and "value2.
@@ -438,14 +438,14 @@ git push ${target}:${target}
                     @type List<String>
                     @default None, value required
     
-                @option commandValues
+                @option command
                     Sets values to be resolved by command(s).
     
                     Per example: 
                         ask {
                             parameter "source", "Select the source branch", [
                                 defaultValue: "master", 
-                                commandValues: "git ls-remote ${src}"
+                                command: "git ls-remote ${src}"
                             ]
                         }
                     In this case, INV would execute "git ls-remote ${src}" (see how we reuse ${src}). 
@@ -456,24 +456,54 @@ git push ${target}:${target}
                     @optional
                     @type String
                     @default None, value required
-    
-                @option commandFilter
-                    Sets the Regex filter for the values parameter (see above) if it's in "command mode".
-                    The regex can have only ONE capture group.
+
+                @option filter
+                    Sets the filter callback for values.
+                    Closure input is a String representation of a single-line of the command output.
                     
-                    Per example (same as above, plus filter): 
+Returning NON-EMPTY String means the returned value will be shown to the end-user.
+                    Returning EMPTY or NULL means the line will NOT be shown to the end-user.
+                    
+                    Per example: 
                         ask {
                             parameter "source", "Select the source branch", [
                                 defaultValue: "master", 
-                                commandValues: "git ls-remote ${src}", 
-                                commandFilter: /.*refs\/((?:heads|tags).*)/
+                                values: ["my", "value"], 
+                                filter: {
+                                    if (it.contains("my")) {
+                                        // ...
+                                        return it
+                                    }
+                                }
+                            ]
+                        } 
+                        NOTE: Here, it would output ["value"]. 
+                              This is not relevant context-wise.
+                              But, it is quite powerful when values is fed from
+                              an external file (or data source)
+            
+                    @optional
+                    @type Closure
+                    @default None, value required
+                    @return A String representation of what to show to the end-user
+    
+                @option filterRegex
+                    Sets the Regex filter for values.
+                    The regex can have only ONE capture group.
+                    
+                    Per example: 
+                        ask {
+                            parameter "source", "Select the source branch", [
+                                defaultValue: "master", 
+                                command: "git ls-remote ${src}", 
+                                filterRegex: /.*refs\/((?:heads|tags).*)/
                             ]
                         }
                     In this case, the regex /.*refs\/((?:heads|tags).*)/ is applied to EACH lines resulting the command 
                     NOTE: This Regex remove leading characters and capture a simplified branch name. 
             
                     @optional
-                    @type Regular Expression
+                    @type String (using Regular Expression syntax /../)
                     @default None, value required
 
         */
