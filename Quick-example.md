@@ -283,7 +283,6 @@ my-webservice-id has been broadcast
 [INV] ---- [DIGEST] completed ----
 ```
 
-Will be documented in Wiki, but in summary:
 * REQUIRED BY #: Shows how many require statements would have consumed this broadcast statement
 * NOT MATCHED: A require statement that CAN'T be matched with the remaining INV's as it is when reported.
 * WOULD MATCH: A require statement matching an available broadcast statement. The later was made available during a RUNNING or UNBLOATING cycle
