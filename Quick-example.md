@@ -16,7 +16,7 @@ With these rules, we can determine:
 
 *Groovy* is the most-suitable framework for understandable, idiomatic and quick-time to market solutions.  
 *INV* adds a layer using the DSL features of *Groovy*.     
-For more information about the syntax of *INV*, [read this](https://github.com/peasoupio/inv/wiki/Syntax).
+For more information about the syntax of *INV*, [read this](https://github.com/peasoupio/inv/wiki/Syntax_INV).
 
 ##### Hint:
 Think of your *INV*'s as individuals that are working together in a production chain.  
@@ -183,6 +183,32 @@ By reading the output log, without having the fine details, we can determine:
 * Who needs what
 * Who says (or give) what
 * More precisely, in our case, which instance server (barebone or under kubernetes) hosts AppA and etc.
+
+### SCM
+
+Yep, we thought about it.  
+*INV* is supporting **every** SCM which is accessible programmatically. This includes: ```cvs, svn, tfs, git, Mercurial, ...```  
+For more information about the syntax of *SCM*, [read this](https://github.com/peasoupio/inv/wiki/Syntax_SCM).
+
+Here is an example using ```git``` to fetch our default implementation ```files```:  
+##### mySCMFile.groovy
+```groovy
+scm {
+    name "default-files"
+    path "choose your path..."
+    scm  "https://github.com/peasoupio/inv.git"
+    entry "defaults/files/inv.groovy"
+    hooks {
+        init {
+            "git clone ${scm}" .
+        }
+        update {
+            "git pull"
+        }
+    }
+}
+```
+NOTE: *INV* toggle automatically from **init** to **update** upon ```path``` existence.
 
 ### Graphs
 
