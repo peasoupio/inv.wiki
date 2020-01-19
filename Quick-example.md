@@ -141,7 +141,7 @@ inv {
 #### Default implementations:
 *INV* comes with default implementations, such as "files (I/O), http, ..."  
 It serves mostly as concrete examples on how you could implement things, but you could use them in your ecosystem as well.  
-You can see them at [here](./defaults)
+You can see them at [here](https://github.com/peasoupio/inv/tree/master/defaults)
 
 ### Third step: How to run?
 

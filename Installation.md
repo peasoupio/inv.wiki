@@ -76,7 +76,7 @@ NOTE: The Inv docker image exposes the same options as the pre-generated package
 
 ### Using INV
 #### By default
-Visit [here](wiki/Quick-example) for a complete and simple example on how to use *INV* using *Groovy*. 
+Visit [here](https://github.com/peasoupio/inv/wiki/Quick-example) for a complete and simple example on how to use *INV* using *Groovy*. 
 
 #### Inside a Java application
 This how you would call Inv from inside a Java/Groovy application:  
