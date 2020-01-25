@@ -23,14 +23,14 @@ Usage:
   inv scm [-x] <scmFiles>...
   inv delta <base> <other>
   inv graph (plain|dot) <base>
-  inv web [-x]
+  inv composer [-x]
   
 Options:
   run         Load and execute INV files.
   scm          Load and execute SCM files.
   delta        Generate delta between two run files.
   graph        Generate a graph representation.
-  web          Start the web interface.
+  composer     Start Composer dashboard
   -x --debug   Debug out. Excellent for troubleshooting.
   -e --exclude Exclude files from loading.
   -h --help    Show this screen.

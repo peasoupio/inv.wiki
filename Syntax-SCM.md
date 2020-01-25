@@ -314,4 +314,4 @@ git pull
     }
 }
 ```
-For more examples, check [here](https://github.com/peasoupio/inv/tree/master/src/main/example/web/scms) 
+For more examples, check [here](https://github.com/peasoupio/inv/tree/master/src/main/example/composer/scms) 
