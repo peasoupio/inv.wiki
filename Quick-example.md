@@ -150,7 +150,7 @@ You may also use the Web Platform named **INV Composer** for a more elegant and 
  
 Here's our example using the command-line utility:   
 ```
-inv load ./example/githubHomepage/*.groov
+inv run ./example/githubHomepage/*.groov
 ```  
 
 This command would generate the following output:   

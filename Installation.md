@@ -19,14 +19,14 @@ These are the available options:
 Inv.
 
 Usage:
-  inv load [-x] [-e <label>] <pattern>...
+  inv run [-x] [-e <label>] <pattern>...
   inv scm [-x] <scmFiles>...
   inv delta <base> <other>
   inv graph (plain|dot) <base>
   inv web [-x]
   
 Options:
-  load         Load and execute INV files.
+  run         Load and execute INV files.
   scm          Load and execute SCM files.
   delta        Generate delta between two run files.
   graph        Generate a graph representation.
@@ -74,7 +74,7 @@ ENV INV_HOME /invfiles
 ADD ./my-inv-script-file /invfiles/
 ADD ./my-inv-script-file2 /invfiles/
 
-ENTRYPOINT ["inv", "load", *"]
+ENTRYPOINT ["inv", "run", *"]
 ```
 NOTE: The Inv docker image exposes the same options as the pre-generated packages
 
