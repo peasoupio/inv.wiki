@@ -89,8 +89,8 @@ Visit [here](https://github.com/peasoupio/inv/wiki/Quick-example) for a complete
 This how you would call Inv from inside a Java/Groovy application:  
 ###### MyJavaClass.java
 ```java
-import io.peasoup.inv.InvHandler;
-import io.peasoup.inv.InvInvoker;
+import io.peasoup.inv.run.InvHandler;
+import io.peasoup.inv.run.InvInvoker;
 
 import java.io.File;
 
