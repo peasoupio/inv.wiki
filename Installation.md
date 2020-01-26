@@ -19,10 +19,11 @@ These are the available options:
 Inv.
 
 Usage:
-  inv run [-x] [-e <label>] <pattern>...
+  inv run [-x] [-e <label>] <patterns>...
   inv scm [-x] <scmFiles>...
   inv composer [-x]
   inv init [-x] <scmFile>
+  inv promote [<runIndex>] 
   inv delta <base> <other>
   inv graph (plain|dot) <base>
   
@@ -31,6 +32,7 @@ Options:
   scm          Load and execute SCM files.
   composer     Start Composer dashboard
   init         Start Composer dashboard from an SCM file.
+  promote      Promote a run.txt as the new base.
   delta        Generate delta between two run files.
   graph        Generate a graph representation.
   -x --debug   Debug out. Excellent for troubleshooting.
@@ -39,7 +41,7 @@ Options:
   
 Parameters:
   <label>      Label not to be included in the loaded file path
-  <pattern>    An Ant-compatible file pattern
+  <patterns>   An Ant-compatible file pattern
                (p.e *.groovy, ./**/*.groovy, ...)
                Also, it is expandable using a space-separator
                (p.e myfile1.groovy myfile2.groovy)
@@ -49,6 +51,10 @@ Parameters:
                Each line must equal to the absolute path
                of your SCM file on the current filesystems.
   <scmFile>    The SCM file location.
+  <runIndex>   The run index whom promotion will be granted.
+               Runs are located inside INV_HOME/.runs/ 
+               By default, it uses the latest successful run
+               location.
   <base>       Base file location
   <other>      Other file location
   plain        No specific output structure
