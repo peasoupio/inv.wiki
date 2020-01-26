@@ -21,16 +21,18 @@ Inv.
 Usage:
   inv run [-x] [-e <label>] <pattern>...
   inv scm [-x] <scmFiles>...
+  inv composer [-x]
+  inv init [-x] <scmFile>
   inv delta <base> <other>
   inv graph (plain|dot) <base>
-  inv composer [-x]
   
 Options:
-  run         Load and execute INV files.
+  run          Load and execute INV files.
   scm          Load and execute SCM files.
+  composer     Start Composer dashboard
+  init         Start Composer dashboard from an SCM file.
   delta        Generate delta between two run files.
   graph        Generate a graph representation.
-  composer     Start Composer dashboard
   -x --debug   Debug out. Excellent for troubleshooting.
   -e --exclude Exclude files from loading.
   -h --help    Show this screen.
@@ -41,11 +43,12 @@ Parameters:
                (p.e *.groovy, ./**/*.groovy, ...)
                Also, it is expandable using a space-separator
                (p.e myfile1.groovy myfile2.groovy)
-  <scmFiles>   The SCM file location.
+  <scmFiles>   The SCM file(s) location.
                You can use a file ending with 'scm-list.txt'
                for it to list all your SCM files references.
                Each line must equal to the absolute path
                of your SCM file on the current filesystems.
+  <scmFile>    The SCM file location.
   <base>       Base file location
   <other>      Other file location
   plain        No specific output structure
