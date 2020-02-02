@@ -2,14 +2,14 @@
 * [Quick example](https://github.com/peasoupio/inv/wiki/Quick-example)
 * How-to
   * [Installation](https://github.com/peasoupio/inv/wiki/Installation)
-  * [Use INV syntax](https://github.com/peasoupio/inv/wiki/Syntax-INV)
-  * [Use SCM syntax](https://github.com/peasoupio/inv/wiki/Syntax-SCM)
+  * [Use INV syntax](https://github.com/peasoupio/inv/wiki/INV-syntax)
+  * [Use SCM syntax](https://github.com/peasoupio/inv/wiki/SCM-syntax)
 * Composer
-  * [Setup](https://github.com/peasoupio/inv/wiki/Composer-Setup)
-  * [Getting started](https://github.com/peasoupio/inv/wiki/Composer-Getting-Started)
+  * [Setup](https://github.com/peasoupio/inv/wiki/Setup-Composer)
+  * [Getting started](https://github.com/peasoupio/inv/wiki/Getting-started-with-Composer)
   * Steps
-    * [Choose](https://github.com/peasoupio/inv/wiki/Composer-Choose)
-    * [Configure](https://github.com/peasoupio/inv/wiki/Composer-Configure)
-    * [Install](https://github.com/peasoupio/inv/wiki/Composer-Install)
-    * [Review](https://github.com/peasoupio/inv/wiki/Composer-Review)
-    * [Promote](https://github.com/peasoupio/inv/wiki/Composer-Promote)
+    * [Choose](https://github.com/peasoupio/inv/wiki/Choose-step)
+    * [Configure](https://github.com/peasoupio/inv/wiki/Configure-step)
+    * [Install](https://github.com/peasoupio/inv/wiki/Install-step)
+    * [Review](https://github.com/peasoupio/inv/wiki/Review-step)
+    * [Promote](https://github.com/peasoupio/inv/wiki/Promote-step)
