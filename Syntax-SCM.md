@@ -21,6 +21,16 @@ scm {
 
     /*
         Define the path for this SCM.
+        If available, INV_HOME is ALWAYS appended at the start of this path.
+        Per example:
+            INV_HOME = "/home/jenkit"
+            path "my/path"
+        would resolve to : /home/jenkit/my/path
+        If NOT available, current process working folder (a.k.a ./) is used.
+        Per example :
+            path "my/path"
+        would resolve to : ./my/path
+
         Path CAN be not existing upon processing, but it acts as flag to indicate which hook to process.
 
         If path is not existent, "init" is called.
@@ -32,11 +42,10 @@ scm {
             hooks {
                 init "mkdir ${path.absolutePath}"
             }
-                
 
-        @require
+        @optional
         @type String
-        @default None, value required
+        @default INV_HOME if available, otherwise current process working folder (a.k.a ./)
     */
     path "./my/path/..."
     
@@ -54,7 +63,7 @@ scm {
         @type String
         @default None, value required
     */
-    src "http://...."
+    src "https://...."
 
     /*
         Define the entry point(s) for this SCM.
