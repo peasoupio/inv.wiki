@@ -25,14 +25,14 @@ For more details on how to execute single INV file, check [here](https://github.
 ## Start a simple instance
 You can simply start a Composer instance by executing this command: `inv composer`.   
 By default, it is using port `8080`.  
-Composer is ready to use when `Ready!`is printed to your command prompt (or stdout).
+Composer is ready to use when `Ready!` is printed to your command prompt (or stdout).
 Default URL for Composer is:  `http://localhost:8080`  
 
 ## Start with an SCM
 Starting Composer with an SCM allows a cyclic evolution of your INV configurations which would follow your ecosystem evolution.  
 Before using starting Composer with an SCM, you must have
 * Have an SCM file. Check [here](https://github.com/peasoupio/inv/wiki/SCM-syntax) how to make one.
-* The SCM file require's atleast **ONE** repository named `main`. Per example:
+* The SCM file requires at least **ONE** repository named `main`. Per example:
 ```groovy
 scm {
     name 'main'
@@ -41,10 +41,10 @@ scm {
 ``` 
 **IMPORTANT**: A defined `path`is also highly recommended.
     
-Here is how to start Composer with a SCM: `inv init myScm.groovy`
+Here is how to start Composer with an SCM: `inv init myScm.groovy`
 
 Upon a successful configuration, Composer will start using the default URL `http://localhost:8080`.
-Also, it will uses the path of the "main" repository described within the SCM file as its INV_HOME.  
+Also, it will use the path of the "main" repository described within the SCM file as its INV_HOME.  
 Per example: 
 ```groovy
 scm {
@@ -54,7 +54,7 @@ scm {
 ```
 would resolve SCM path to `./my/path` without a pre-defined INV_HOME environment variable.  
 This path will be given to Composer to use as its INV_HOME.  
-This behaviour makes sure Composer uses configuration files within the SCM repository.
+This behavior makes sure Composer uses configuration files within the SCM repository.
 
 
 ## File structure
@@ -70,9 +70,3 @@ Upon further usage, this is what you should expect to exist on your Composer fol
 `scms/`, gathers SCM files Composer can work with. SCM file should be added manually.  
   
 `parameters/`, gather your inputs for SCM parameters for each SCM file.  See [here](https://github.com/peasoupio/inv/wiki/Configure-step) for more information. 
-
-  
- 
-
-
-

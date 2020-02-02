@@ -140,7 +140,7 @@ inv {
 
 #### Default implementations:
 *INV* comes with default implementations, such as "files (I/O), http, ..."  
-It serves mostly as concrete examples on how you could implement things, but you could use them in your ecosystem as well.  
+It serves mostly as concrete examples of how you could implement things, but you could use them in your ecosystem as well.  
 You can see them at [here](https://github.com/peasoupio/inv/tree/master/defaults)
 
 ### Third step: How to run?
@@ -182,12 +182,12 @@ IIS webapp my-web-app has been deployed
 By reading the output log, without having the fine details, we can determine:
 * Who needs what
 * Who says (or give) what
-* More precisely, in our case, which instance server (barebone or under kubernetes) hosts AppA and etc.
+* More precisely, in our case, which instance server (barebone or under Kubernetes) hosts AppA and etc.
 
 ### SCM
 
 Yep, we thought about it.  
-*INV* is supporting **every** SCM which is accessible programmatically. This includes: ```cvs, svn, tfs, git, Mercurial, ...```  
+*INV* is supporting **every** SCM which is accessible programmatically. This includes ```cvs, svn, tfs, git, Mercurial, ...```  
 For more information about the syntax of *SCM*, [read this](https://github.com/peasoupio/inv/wiki/Syntax-SCM).
 
 Here is an example using ```git``` to fetch our default implementation ```files```:  
@@ -214,9 +214,9 @@ NOTE: *INV* toggle automatically from **init** to **update** upon ```path``` exi
 
 *INV* output logs are human and "machine" readable.  
 In fact, you could also generate a graph from a previous execution.  
-NOTE: Output logs does not need to have exclusively *INV* messages, you may output messages to ease troubleshooting. *INV* only looks for lines starting with "[INV]".  
+NOTE: Output logs do not need to have exclusively *INV* messages, you may output messages to ease troubleshooting. *INV* only looks for lines starting with "[INV]".  
 
-So, continuing with out example, with our last execution (just above), using this command :
+So, continuing with our example, with our last execution (just above), using this command :
 
     inv graph dot myprevious.log
 

@@ -26,7 +26,7 @@ inv {
     /*
         Define a shorthand broadcast statement. 
         Each broadcast needs a *name* (below it's "MyInvNetworkValuable").
-        Also, it allows to associate a unique identifier.  
+        Also, it allows associating a unique identifier.  
         
         @optional
         @type Object
@@ -44,7 +44,7 @@ inv {
 
     /*
         Define a broadcast statement using specific options and events
-        It is a sub option of the shorthanded broadcast statement.
+        It is a sub-option of the shorthanded broadcast statement.
     
         @type Object
         @default None, value required
@@ -63,7 +63,7 @@ inv {
         
         /* 
             Define a callback when a broadcast is ready to process.
-            It allows to return a response to any requirement statement (see below).
+            It allows returning a response to any requirement statement (see below).
             
             Per example, you could return :
                 ready  {
@@ -85,7 +85,7 @@ inv {
             REALLY IMPORTANT:
                 Upon calling a method from the response, EVERY broadcast or require made are assigned to
                 the callee INV and not to this one.
-                In other words, each response methods define here are DELEGATED to its callee.
+                In other words, each response methods define here is DELEGATED to its callee.
     
             @optional
             @type Closure
@@ -100,7 +100,7 @@ inv {
     /*
         Define a shorthand requirement statement. 
         Each requirement needs a *name* (below it's "MyInvNetworkValuable").
-        Also, it allows to associate a unique identifier.  
+        Also, it allows associating a unique identifier.  
         
         @optional
         @type Object
@@ -119,7 +119,7 @@ inv {
     /*
         Define a requirement statement for which the broadcast "response" is automatically referenced by 
         a property (below it is "$myResponse").
-        It is a sub option of the require statement.
+        It is a sub-option of the require statement.
         The property is available in the NEXT scope. This includes step().
         Will work:
             require inv.Something into '$something'
@@ -142,7 +142,7 @@ inv {
 
     /*
         Define a requirement statement using specific options and events
-        It is a sub option of the shorthanded require statement.
+        It is a sub-option of the shorthanded require statement.
     
         @type Object
         @default None, value required
@@ -163,9 +163,9 @@ inv {
             Indicates if this requirement is allowed to unbloat.
             By default, false.
 
-            Unbloat occurs when no statements matches the requirement statement.  
+            Unbloat occurs when no statements match the requirement statement.  
             It is an attempt to "unbloat" and keep on the work.
-            Usually, only 'non-vital' OR omnipresent requirements should be unbloatable. Per example: an Artifact.            
+            Usually, only 'non-vital' OR omnipresent requirements should be unbloatable. For example an Artifact.            
 
             @optional
             @type Boolean
@@ -177,7 +177,7 @@ inv {
             Indicates if this requirement statement uses the default call of the matching broadcast. 
             By default, true.
     
-            You would want to disable defaults in case a where a broadcast response covers multiple contexts in which you would consumes specific files.
+            You would want to disable defaults in case a where a broadcast response covers multiple contexts in which you would consume specific files.
             Per example:
                 inv.MyGenericBroadcast using {
                     ready {[
@@ -194,14 +194,14 @@ inv {
         defaults Boolean
   
         /*
-            Define a callback when requirement statement is met.
+            Define a callback when the requirement statement is met.
             
             Within the callback, property 'response' and 'resolvedBy' is available.        
             response: An object reference to methods and/or properties made available by the matching broadcast statement. 
             resolvedBy: The name of the matching broadcast.
         
             Upon calling a method from a response, EVERY broadcast or require made are assigned to THIS INV and not from the matching broadcast.
-            In other words, each response methods DELEGATE it's context ot its consumer.
+            In other words, each response methods DELEGATE it's context to its consumer.
 
             NOTE: Methods and properties inside "response" are available at the top-level too. 
                   Per example, both calls are valid (if broadcast returned a 'myClosure' method):
@@ -240,10 +240,10 @@ inv {
     }
 
     /*
-        Define a new step which act as a "group wait".
-        It is raises only when ALL previous statement (require or broadcast) are met.
+        Define a new step that acts as a "group wait".
+        It is raised only when ALL previous statements (require or broadcast) are met.
     
-        It is a way to generate dynamic statement using previous statement responses.
+        It is a way to generate dynamic statements using previous statement responses.
 
         @optional
         @type Closure

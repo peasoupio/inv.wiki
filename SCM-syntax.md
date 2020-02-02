@@ -7,7 +7,7 @@ scm {
     /*
         Define the name of the new SCM object.
 
-        name is accessible within hooks and ask statement by inserting ${name}
+        name is accessible within hooks and asks statement by inserting ${name}
         Per example: 
             hooks {
                 init "echo 'What's me ${name}?'"
@@ -31,7 +31,7 @@ scm {
             path "my/path"
         would resolve to : ./my/path
 
-        Path CAN be not existing upon processing, but it acts as flag to indicate which hook to process.
+        Path CAN be not existing upon processing, but it acts as a flag to indicate which hook to process.
 
         If path is not existent, "init" is called.
         If path is existent, "update" is called.
@@ -96,7 +96,7 @@ entry2.groovy
 """
     /*
         Define the hooks commands execution timeout threshold in milliseconds.
-        By default, timeout is 60000.
+        By default, the timeout is 60000.
 
         timeout is accessible within hooks and ask statement by inserting ${timeout}
         Per example: 
@@ -112,7 +112,7 @@ entry2.groovy
 
     /*
         Define the ask statement for this SCM.
-        It allows to predefine questions for the end-user upon using this SCM.
+        It allows predefining questions for the end-user upon using this SCM.
         
         It is quite useful when you want the user to choose the source and target branch during hook's init.
 
@@ -140,7 +140,7 @@ git clone -b ${source} ${src}
 git checkout -b ${target}
 git push ${target}:${target} 
                 }
-            This is a simple implementation on how we could handle source and target branches during hook's init.
+            This is a simple implementation of how we could handle source and target branches during hook's init.
 
             @param parameterName
                 Sets the parameter's name.             
@@ -190,7 +190,7 @@ git push ${target}:${target}
                     @default None, value required
     
                 @option command
-                    Sets values to be resolved by command(s).
+                    Sets a command that provides values.
     
                     Per example: 
                         ask {
@@ -264,7 +264,7 @@ Returning NON-EMPTY String means the returned value will be shown to the end-use
 
     /*
         Define a hook statement.
-        This statement allows to define String commands for events during the processing of this SCM.
+        This statement allows defining String commands for events during the processing of this SCM.
 
         @required
         @type Closure
@@ -276,7 +276,7 @@ Returning NON-EMPTY String means the returned value will be shown to the end-use
             Defines the init event commands for this SCM.
             It handles single or multiple lines of commands.
 
-            It is raises when path (or ${path), see above) DOES NOT EXIST on the filesystem.
+            It is raised when path (or ${path), see above) DOES NOT EXIST on the filesystem.
             Before raising this event, path is created.
             Commands are executed within that path.
 
@@ -302,7 +302,7 @@ git clone ${src}
             Defines the update event commands for this SCM.
             It handles single or multiple lines of commands.
     
-            It is raises when path (or ${path), see above) EXISTS on the filesystem.
+            It is raised when path (or ${path), see above) EXISTS on the filesystem.
             Commands are executed within that path.
 
             Multiple lines are HIGHLY recommended.
