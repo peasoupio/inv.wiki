@@ -62,9 +62,13 @@ Composer **does not** require initial files to start. You may start it where eve
 Upon further usage, this is what you should expect to exist on your Composer folder:
 
 `run.txt`, the latest reference which Composer uses to display available *broadcast-statement*  
-`settings.json`, saves all your preferred settings and your current selections. See [here](https://github.com/peasoupio/inv/wiki/Choose-step) for more information.
+  
+`settings.json`, saves all your preferred settings and your current selections. See [here](https://github.com/peasoupio/inv/wiki/Choose-step) for more information.  
+  
 `.runs/`, lists all execution done using Composer. See [here](https://github.com/peasoupio/inv/wiki/Install-step) for more information.  
+  
 `scms/`, gathers SCM files Composer can work with. SCM file should be added manually.  
+  
 `parameters/`, gather your inputs for SCM parameters for each SCM file.  See [here](https://github.com/peasoupio/inv/wiki/Configure-step) for more information. 
 
   
