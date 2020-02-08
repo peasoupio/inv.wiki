@@ -52,4 +52,8 @@ Composer uses **steps** to mark progression from choosing to promoting.
 * [Review step](https://github.com/peasoupio/inv/wiki/Review-step): Review added or missing broadcasts
 * [Promote step](https://github.com/peasoupio/inv/wiki/Promote-step): Promote latest run
 
- 
+ #### 3. The step-selector
+ ![Composer step selector](images/composer/stepSelector.png "Composer step selector")
+ The step selector does not block upon validations.  
+ You can go from the first to the last step in one go without doing anything.  
+ **Make sure** you use it properly.
