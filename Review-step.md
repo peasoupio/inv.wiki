@@ -1,0 +1,1 @@
+![Composer step review](images/composer/review.png "Composer step review")

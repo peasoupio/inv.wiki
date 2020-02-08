@@ -1,3 +1,5 @@
+![Composer step choose INV](images/composer/chooseInv.png "Composer step choose INV")
+
 This step allow you to select (or un-select) with INV you want to work with.  
 There are three ways to select INV(s):
 * INV
@@ -7,8 +9,5 @@ There are three ways to select INV(s):
 > 'SCM' is always available
 > When a 'run.txt' is present, 'INV' is the default view.
 
-### Select by INV
-![Composer step choose INV](images/composer/chooseInv.png "Composer step choose INV")  
-
-Here is a more detailed view of all the components:  
+### Select by INV view
 ![Composer step choose INV detail](images/composer/chooseInvDetail.png "Composer step choose INV detail")

@@ -1,0 +1,1 @@
+![Composer step promote](images/composer/promote.png "Composer step promote")

@@ -1,0 +1,1 @@
+![Composer step configure](images/composer/configure.png "Composer step configure")

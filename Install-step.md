@@ -1,0 +1,1 @@
+![Composer step install](images/composer/install.png "Composer step install")
