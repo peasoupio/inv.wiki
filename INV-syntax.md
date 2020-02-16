@@ -25,7 +25,7 @@ inv {
 
     /*
         Define a shorthand broadcast statement. 
-        Each broadcast needs a *name* (below it's "MyInvNetworkValuable").
+        Each broadcast needs a *name* (below it's "MyBroadcastStatement").
         Also, it allows associating a unique identifier.  
         
         @optional
@@ -38,9 +38,9 @@ inv {
             @type Object, Map
             @default By default, identifier uses the String "undefined".
     */
-    broadcast inv.MyInvNetworkValuable
-    broadcast inv.MyInvNetworkValuable("myFirstId")
-    broadcast inv.MyInvNetworkValuable(myId: 1)
+    broadcast inv.MyBroadcastStatement
+    broadcast inv.MyBroadcastStatement("myFirstId")
+    broadcast inv.MyBroadcastStatement(myId: 1)
 
     /*
         Define a broadcast statement using specific options and events
@@ -49,7 +49,7 @@ inv {
         @type Object
         @default None, value required
     */
-    broadcast inv.MyInvNetworkValuable using {
+    broadcast inv.MyBroadcastStatement using {
     
         /*
             Same as the shorthanded version using the syntax 'inv.MyName(myId)', but does not have a default value.
@@ -99,7 +99,7 @@ inv {
 
     /*
         Define a shorthand requirement statement. 
-        Each requirement needs a *name* (below it's "MyInvNetworkValuable").
+        Each requirement needs a *name* (below it's "MyRequireStatement").
         Also, it allows associating a unique identifier.  
         
         @optional
@@ -112,9 +112,9 @@ inv {
             @type Object, Map
             @default By default, identifier uses the String "undefined".
     */
-    require inv.MyInvNetworkValuable
-    require inv.MyInvNetworkValuable("myFirstId")
-    require inv.MyInvNetworkValuable(myId: 1)
+    require inv.MyRequireStatement
+    require inv.MyRequireStatement("myFirstId")
+    require inv.MyRequireStatement(myId: 1)
 
     /*
         Define a requirement statement for which the broadcast "response" is automatically referenced by 
@@ -138,7 +138,7 @@ inv {
         @type String
         @default None, value required
     */ 
-    require inv.MyInvNetworkValuable into "$myResponse"
+    require inv.MyRequireStatement into "$myResponse"
 
     /*
         Define a requirement statement using specific options and events
@@ -147,7 +147,7 @@ inv {
         @type Object
         @default None, value required
     */
-   require inv.MyInvNetworkValuable using {
+   require inv.MyRequireStatement using {
     
         /*
             Same as the shorthanded version using the syntax 'inv.MyName(myId)', but does not have a default value.

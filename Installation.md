@@ -19,10 +19,10 @@ These are the available options:
 Inv.
 
 Usage:
-  inv run [-x] [-e <label>] <patterns>...
-  inv scm [-x] <scmFiles>...
-  inv composer [-x]
-  inv init [-x] <scmFile>
+  inv run [-x] [-s] [-e <label>] <patterns>...
+  inv scm [-x] [-s] <scmFiles>...
+  inv composer [-x] [-s]
+  inv init [-x] [-s] <scmFile>
   inv promote [<runIndex>] 
   inv delta <base> <other>
   inv graph (plain|dot) <base>
@@ -36,6 +36,7 @@ Options:
   delta        Generate delta between two run files.
   graph        Generate a graph representation.
   -x --debug   Debug out. Excellent for troubleshooting.
+  -s --secure  Enable the secure mode for script files.
   -e --exclude Exclude files from loading.
   -h --help    Show this screen.
   
