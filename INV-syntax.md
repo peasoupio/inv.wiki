@@ -196,17 +196,12 @@ inv {
         /*
             Define a callback when the requirement statement is met.
             
-            Within the callback, property 'response' and 'resolvedBy' is available.        
+            Within the callback, property 'response' and 'resolvedBy' are available.        
             response: An object reference to methods and/or properties made available by the matching broadcast statement. 
             resolvedBy: The name of the matching broadcast.
         
             Upon calling a method from a response, EVERY broadcast or require made are assigned to THIS INV and not from the matching broadcast.
             In other words, each response methods DELEGATE it's context to its consumer.
-
-            NOTE: Methods and properties inside "response" are available at the top-level too. 
-                  Per example, both calls are valid (if broadcast returned a 'myClosure' method):
-                       response.myClosure()
-                       myClosure()
 
             @optional
             @type Closure
