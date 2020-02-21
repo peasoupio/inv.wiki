@@ -24,6 +24,26 @@ inv {
     path "./my/path/..."
 
     /*
+        Determines if this INV should be in first position when digestion occurs.
+        By default, it is false.    
+
+        @optional
+        @type Boolean
+        @default None, value required
+    */
+    pop false
+    
+    /*
+        Determines if this INV should be in last position when digestion occurs.
+        By default, it is false.
+    
+        @optional
+        @type Boolean
+        @default None, value required
+    */
+    tail false
+
+    /*
         Define a shorthand broadcast statement. 
         Each broadcast needs a *name* (below it's "MyBroadcastStatement").
         Also, it allows associating a unique identifier.  
