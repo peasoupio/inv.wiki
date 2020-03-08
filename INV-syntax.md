@@ -17,7 +17,7 @@ This is the syntax for implementing an *INV*:
     @optional
     @type Object
     @default None, value required
-**/
+*/
 debug("My message")
 
 /**
@@ -26,25 +26,25 @@ debug("My message")
     @optional
     @type Closure
     @default None, value required
-**/
+*/
 inv {
     /**
-        Define the name of the new INV object. Defaults to Script name
+        Defines the name of the new INV object. Defaults to Script name
     
         @required
         @type String
         @default Current file name. Per example filename "MyInv.groovy" would give "MyInv" and
                  "MyInv/inv.groovy" would result "MyInv"
-    **/
+    */
     name "MyName"
 
     /**
-        Define the path for this Inv. The parent folder of the physical file is the default value.
+        Defines the path for this Inv. The parent folder of the physical file is the default value.
         
         @optional
         @type String
         @default None, value required
-    **/
+    */
     path "./my/path/..."
 
     /**
@@ -54,7 +54,7 @@ inv {
         @optional
         @type Boolean
         @default None, value required
-    **/
+    */
     pop false
     
     /**
@@ -64,7 +64,7 @@ inv {
         @optional
         @type Boolean
         @default None, value required
-    **/
+    */
     tail false
 
     /**
@@ -81,11 +81,11 @@ inv {
         @optional
         @type Map<String, String>
         @default None, value required
-    **/
+    */
     tags([my: 'tag'])
 
     /***
-        Define a shorthand broadcast statement. 
+        Defines a shorthand broadcast statement. 
         Each broadcast needs a *name* (below it's "MyBroadcastStatement").
         Also, it allows associating a unique identifier.  
         
@@ -98,18 +98,18 @@ inv {
     
             @type Object, Map
             @default By default, identifier uses the String "undefined".
-    **/
+    */
     broadcast inv.MyBroadcastStatement
     broadcast inv.MyBroadcastStatement("myFirstId")
     broadcast inv.MyBroadcastStatement(myId: 1)
 
     /**
-        Define a broadcast statement using specific options and events
+        Defines a broadcast statement using specific options and events
         It is a sub-option of the shorthanded broadcast statement.
     
         @type Object
         @default None, value required
-    **/
+    */
     broadcast inv.MyBroadcastStatement using {
     
         /**
@@ -118,12 +118,12 @@ inv {
             @optional
             @type Object, Map
             @default None, value required
-        **/
+        */
         id "String"
         id myMap
         
         /** 
-            Define a callback when a broadcast is ready to process.
+            Defines a callback when a broadcast is ready to process.
             It allows returning a response to any requirement statement (see below).
             
             Per example, you could return :
@@ -152,14 +152,14 @@ inv {
             @type Closure
             @default None, value required
             @return A Map object. Null is allowed.
-        **/
+        */
         ready { 
             // Your code here...
         }
     }
 
     /**
-        Define a shorthand requirement statement. 
+        Defines a shorthand requirement statement. 
         Each requirement needs a *name* (below it's "MyRequireStatement").
         Also, it allows associating a unique identifier.  
         
@@ -172,13 +172,13 @@ inv {
     
             @type Object, Map
             @default By default, identifier uses the String "undefined".
-    **/
+    */
     require inv.MyRequireStatement
     require inv.MyRequireStatement("myFirstId")
     require inv.MyRequireStatement(myId: 1)
 
     /**
-        Define a requirement statement for which the broadcast "response" is automatically referenced by 
+        Defines a requirement statement for which the broadcast "response" is automatically referenced by 
         a property (below it is "$myResponse").
         It is a sub-option of the require statement.
         The property is available in the NEXT scope. This includes step().
@@ -198,25 +198,25 @@ inv {
         @optional
         @type String
         @default None, value required
-    **/ 
+    */ 
     require inv.MyRequireStatement into "$myResponse"
 
     /**
-        Define a requirement statement using specific options and events
+        Defines a requirement statement using specific options and events
         It is a sub-option of the shorthanded require statement.
     
         @type Object
         @default None, value required
-    **/
+    */
    require inv.MyRequireStatement using {
     
         /**
-            Same as the shorthanded version using the syntax 'inv.MyName(myId)', but does not have a default value.
+            Sames as the shorthanded version using the syntax 'inv.MyName(myId)', but does not have a default value.
             
             @optional
             @type Object, Map
             @default None, value required
-        **/
+        */
         id "String"
         id myMap
     
@@ -231,7 +231,7 @@ inv {
             @optional
             @type Boolean
             @default None, value required
-        **/
+        */
         unbloatable Boolean
     
         /**
@@ -251,11 +251,11 @@ inv {
             @optional
             @type Boolean
             @default None, value required
-        **/
+        */
         defaults Boolean
   
         /**
-            Define a callback when the requirement statement is met.
+            Defines a callback when the requirement statement is met.
             
             Within the callback, property 'response' and 'resolvedBy' are available.        
             response: An object reference to methods and/or properties made available by the matching broadcast statement. 
@@ -267,36 +267,36 @@ inv {
             @optional
             @type Closure
             @default None, value is required
-        **/
+        */
         resolved { 
             // Your code...          
         } 
 
         /**
-            Define a callback when a requirement statement is NOT met AND is unbloatable.
+            Defines a callback when a requirement statement is NOT met AND is unbloatable.
 
             @optional
             @type Closure
             @default None, value is required
-        **/
+        */
         unresolved {
             // Your code here...
         }
     }
 
     /**
-        Define a callback when the INV is at the beginning of the sequencing process.
+        Defines a callback when the INV is at the beginning of the sequencing process.
     
         @optional
         @type Closure
         @default None, value required
-    **/
+    */
     ready {
         // Your code here...
     }
 
     /**
-        Define a new step that acts as a "group wait".
+        Defines a new step that acts as a "group wait".
         It is raised only when ALL previous statements (require or broadcast) are met.
     
         It is a way to generate dynamic statements using previous statement responses.
@@ -304,7 +304,7 @@ inv {
         @optional
         @type Closure
         @default None, value required
-    **/
+    */
     step {
         // Your code here...
     }
@@ -395,7 +395,7 @@ inv {
                 @type Closure
                 @default None, the value required
 
-    **/
+    */
     when [all|any] [tags|name] ("myValue") [available|completed] {
         // callback
     }

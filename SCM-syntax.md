@@ -17,7 +17,7 @@ This is the syntax for implementing an *SCM*:
     @optional
     @type Object
     @default None, value required
-**/
+*/
 debug("My message")
 
 /**
@@ -26,11 +26,11 @@ debug("My message")
     @optional
     @type Closure
     @default None, value required
-**/
+*/
 scm {
 
     /**
-        Define the name of the new SCM object.
+        Defines the name of the new SCM object.
 
         name is accessible within hooks and asks statement by inserting ${name}
         Per example: 
@@ -41,11 +41,11 @@ scm {
         @required
         @type String
         @default None, value required
-    **/
+    */
     name "MyName"
 
     /**
-        Define the path for this SCM.
+        Defines the path for this SCM.
         If available, INV_HOME is ALWAYS appended at the start of this path.
         Per example:
             INV_HOME = "/home/jenkit"
@@ -71,11 +71,11 @@ scm {
         @optional
         @type String
         @default INV_HOME if available, otherwise current process working folder (a.k.a ./)
-    **/
+    */
     path "./my/path/..."
-    
+
     /**
-        Define the source access point.
+        Defines the source access point.
         It can be the git http or ssh address, same thing for SVN and the other SCM tool.
 
         src is accessible within hooks and ask statement by inserting ${src}
@@ -87,11 +87,11 @@ scm {
         @optional
         @type String
         @default None, value required
-    **/
+    */
     src "https://...."
 
     /**
-        Define the entry point(s) for this SCM.
+        Defines the entry point(s) for this SCM.
         When "init" hook is completed successfully, entry point files are expected to be available in the path filesystem.
         Entry point, with the path (see above), the full path for INV to process INV files.
 
@@ -113,14 +113,14 @@ Entry2.groovy
         @optional
         @type String
         @default None, value required
-    **/
+    */
     entry "inv.groovy"
     entry """
 entry1.groovy
 entry2.groovy
 """
     /**
-        Define the hooks commands execution timeout threshold in milliseconds.
+        Defines the hooks commands execution timeout threshold in milliseconds.
         By default, the timeout is 60000.
 
         timeout is accessible within hooks and ask statement by inserting ${timeout}
@@ -132,11 +132,11 @@ entry2.groovy
         @optional
         @type Integer
         @default None, value required
-    **/
+    */
     timeout 30000
 
     /**
-        Define the ask statement for this SCM.
+        Defines the ask statement for this SCM.
         It allows predefining questions for the end-user upon using this SCM.
         
         It is quite useful when you want the user to choose the source and target branch during hook's init.
@@ -146,11 +146,11 @@ entry2.groovy
         @optional
         @type Closure
         @default None, value required
-    **/
+    */
     ask {
     
         /**
-            Define a parameter to the SCM.
+            Defines a parameter to the SCM.
             Upon resolution by the end-user, each resolved parameter is available inside hooks
 
 
@@ -282,19 +282,19 @@ Returning NON-EMPTY String means the returned value will be shown to the end-use
                     @type String (using Regular Expression syntax /../)
                     @default None, value required
 
-        **/
+        */
         parameter "command", "description", "defaultValue", "values", "filter"
         parameter "command", "description", "defaultValue", [values], "filter"
     }
 
     /**
-        Define a hook statement.
+        Defines a hook statement.
         This statement allows defining String commands for events during the processing of this SCM.
 
         @required
         @type Closure
         @default None, value required
-    **/
+    */
     hooks {
         
         /**
@@ -319,7 +319,7 @@ git clone ${src}
             @required
             @type String
             @default None, value required
-        **/
+        */
         init """
 """
 
@@ -342,7 +342,7 @@ git pull
             @optional
             @type String
             @default None, value required
-        **/
+        */
         update """
 """
     }
