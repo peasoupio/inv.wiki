@@ -401,4 +401,4 @@ inv {
     }
 }
 ```
-For more examples, check [here](https://github.com/peasoupio/inv/tree/master/src/main/example)
+For more examples, check [here](https://github.com/peasoupio/inv/tree/master/examples)
