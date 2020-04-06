@@ -8,7 +8,8 @@ Take a look at the [SCM Syntax](https://github.com/peasoupio/inv/wiki/SCM-syntax
 ### Edit parameters
 ![Composer step choose INV detail](images/composer/configureEdit.png "Composer step configure edit")
 
-Upon saving, each value are saved within the "settings.json" file (at `INV_HOME`location).  
-[Here](https://github.com/peasoupio/inv/wiki/Composer-Settings-file) is how the `settings.json` is defined.  
+Upon saving, each value are saved within a JSON file file (at `INV_HOME/parameters` location).  
+Each JSON file uses the SCM filename as its name.    
+[Here](https://github.com/peasoupio/inv/wiki/Composer-Parameter-file) is how the JSON file is defined.  
 
 ![Composer step choose INV detail](images/composer/configureEditDetailed.png "Composer step configure edit detailed")

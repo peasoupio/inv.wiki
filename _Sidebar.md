@@ -4,7 +4,8 @@
   * [Installation](https://github.com/peasoupio/inv/wiki/Installation)
   * [Use INV syntax](https://github.com/peasoupio/inv/wiki/INV-syntax)
   * [Use SCM syntax](https://github.com/peasoupio/inv/wiki/SCM-syntax)
-  * [Composer settings-file](https://github.com/peasoupio/inv/wiki/Composer-Settings-file)
+  * [Composer settings file](https://github.com/peasoupio/inv/wiki/Composer-Settings-file)
+  * [Composer parameter file](https://github.com/peasoupio/inv/wiki/Composer-Parameter-file)
 * Best-practices
   * [INV files](https://github.com/peasoupio/inv/wiki/INV-bestpractices-files)  
 * Composer
