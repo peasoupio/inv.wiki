@@ -10,4 +10,4 @@ There are three ways to select INV(s):
 > When a 'run.txt' is present, 'INV' is the default view.
 
 ### Select by INV view
-![Composer step choose INV detail](images/composer/chooseInvDetail.png "Composer step choose INV detail")
+![Composer step choose INV detail](images/composer/chooseDetailed.png "Composer step choose INV detailed")
