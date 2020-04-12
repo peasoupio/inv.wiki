@@ -19,10 +19,9 @@ These are the available options:
 Inv.
 
 Usage:
-  inv run [-d | -x] [-s] [-e <label>] <patterns>...
-  inv scm [-d | -x] [-s] <scmFiles>...
+  inv (run|scm|syntax) [-d | -x] [-s] [-e <exclude>] <include>...
   inv composer [-d | -x] [-s]
-  inv init [-d | -x] [-s] <scmFile>
+  inv init [-d | -x] [-s] <initFile>
   inv promote [<runIndex>] 
   inv delta <base> <other>
   inv graph (plain|dot) <base>
@@ -30,6 +29,7 @@ Usage:
 Options:
   run          Load and execute INV files.
   scm          Load and execute SCM files.
+  syntax       Test the syntax of an INV or SCM file.
   composer     Start Composer dashboard
   init         Start Composer dashboard from an SCM file.
   promote      Promote a run.txt as the new base.
@@ -42,17 +42,22 @@ Options:
   -h --help    Show this screen.
   
 Parameters:
-  <label>      Label not to be included in the loaded file path
-  <patterns>   An Ant-compatible file pattern
+  
+  <include>    Indicates the files to include.
+               It is Ant-compatible 
                (p.e *.groovy, ./**/*.groovy, ...)
-               Also, it is expandable using a space-separator
+               It is also expandable using a space-separator
                (p.e myfile1.groovy myfile2.groovy)
-  <scmFiles>   The SCM file(s) location.
-               You can use a file ending with 'scm-list.txt'
-               for it to list all your SCM file references.
-               Each line must equal to the absolute path
-               of your SCM file on the current filesystems.
-  <scmFile>    The SCM file location. The file can be local
+               For scm: 
+                   You can use a file ending with 'scm-list.txt'
+                   for it to list all your SCM file references.
+                   Each line must equal to the absolute path
+                   of your SCM file on the current filesystems.
+  <exclude>    Indicates the files to exclude.
+               Exclusion is predominant over inclusion
+               It is Ant-compatible 
+               (p.e *.groovy, ./**/*.groovy, ...)
+  <initFile>   The SCM file location. The file can be local
                or remote, using an URL.
   <runIndex>   The run index whose promotion will be granted.
                Runs are located inside INV_HOME/.runs/ 
