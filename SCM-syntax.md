@@ -343,8 +343,14 @@ git pull
             @type String
             @default None, value required
         */
+        pull """
+"""
+        /**
+            DEPRECATED. See pull().
+        */
         update """
 """
+
     }
 }
 ```
