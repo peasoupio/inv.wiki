@@ -31,7 +31,7 @@ inv {
     /**
         Defines the name of the new INV object. Defaults to Script name
     
-        @required
+        @optional
         @type String
         @default Current file name. Per example filename "MyInv.groovy" would give "MyInv" and
                  "MyInv/inv.groovy" would result "MyInv"
@@ -46,6 +46,15 @@ inv {
         @default None, value required
     */
     path "./my/path/..."
+
+    /**
+        Defines the markdown description for this INV.
+        
+        @optional
+        @type String
+        @default None, value required
+    */
+    markdown "My markdown description"
 
     /**
         Determines if this INV should be in the first position when digestion occurs.
@@ -121,6 +130,15 @@ inv {
         */
         id "String"
         id myMap
+
+        /**
+            Defines the markdown description for this broadcast statement.
+            
+            @optional
+            @type String
+            @default None, value required
+        */
+        markdown "My markdown description"
         
         /** 
             Defines a callback when a broadcast is ready to process.
@@ -219,6 +237,15 @@ inv {
         */
         id "String"
         id myMap
+
+        /**
+            Defines the markdown description for this require statement.
+            
+            @optional
+            @type String
+            @default None, value required
+        */
+        markdown "My markdown description"
     
         /**
             Indicates if this requirement is allowed to unbloat.
