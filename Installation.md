@@ -74,7 +74,7 @@ Parameters:
 <dependency>
     <groupId>io.peasoup</groupId>
     <artifactId>inv</artifactId>
-    <version>0.5-beta-SNAPSHOT</version>
+    <version>0.6-beta-SNAPSHOT</version>
 </dependency>
 ```
 (NOTE : Snapshots need to be downloaded from this repository: https://oss.sonatype.org/content/repositories/snapshots/) 
@@ -85,7 +85,7 @@ Dockerhub page: https://hub.docker.com/repository/docker/peasoupio/inv
 This how you would call Inv using Docker:
 ###### Dockerfile 
 ```docker
-FROM peasoupio/inv:0.5-beta-SNAPSHOT
+FROM peasoupio/inv:0.6-beta-SNAPSHOT
 ENV INV_HOME /invfiles
 
 ADD ./my-inv-script-file /invfiles/

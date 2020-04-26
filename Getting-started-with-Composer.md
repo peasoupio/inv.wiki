@@ -20,7 +20,7 @@ scm {
 
     hooks {
         init """
-git clone -b release/0.5-beta ${src} ./gitExtract
+git clone -b release/0.6-beta ${src} ./gitExtract
 
 mkdir ./scms
 mv ./gitExtract/src/main/example/composer/scms/* ./scms
