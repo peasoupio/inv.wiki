@@ -12,11 +12,11 @@ inv {
     name "network-validator"
         
     if (new URL("https://github.com/peasoupio/inv").getText()) {
-        broadcast inv.InternetAccess
+        broadcast $inv.InternetAccess
     }
     
     if (new URL("YOUR_INTRANET_URL").getText()) {
-        broadcast inv.Intranet
+        broadcast $inv.Intranet
     }
 }
 ```
