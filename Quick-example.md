@@ -264,7 +264,7 @@ strict digraph G {
 Using a visual DOT renderer, we get this  image represention of the dot output :  
 ![Dotgraph image using WebGraphViz](images/dotGraph.png "Dotgraph image using WebGraphViz")
 
-### Upon an error, what is available?
+### Upon an error, what is available for troubleshooting?
 Upon an error or more precisely when a statement is not matched, you'll see a report of the remaining INV's statements.  
 Here is an example:
 
@@ -314,3 +314,10 @@ my-webservice-id has been broadcast
 * WOULD MATCH: A require statement matching an available broadcast statement. The later was made available during a RUNNING or UNBLOATING cycle
 * COULD MATCH: A require statement matching a non-available broadcast statement. The later was found in the remaining INV's broadcast statements during this reporting.
 * UNBLOATABLE: A require statement that would have unbloatable
+
+### Doc and reporting
+After each run, in the run folder (p.e `./runs/10/`), a "reports" is created.    
+In the reports folder, INV writes a markdown file (.md) for every INV file read.  
+You can provide your own comments by using the `markdown` method.  
+Go [check the INV synthax for more details](https://github.com/peasoupio/inv/wiki/INV-syntax).
+![Reports folder with markdown files](images/markdown.png "Reports folder with markdown files") 
