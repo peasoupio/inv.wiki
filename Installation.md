@@ -79,6 +79,12 @@ Parameters:
 ```
 (NOTE : Snapshots need to be downloaded from this repository: https://oss.sonatype.org/content/repositories/snapshots/) 
 
+### Choco (Windows package installer)
+```powershell
+choco install inv --pre 
+```
+Take a look at: https://chocolatey.org/packages/inv
+
 ### Docker
 Dockerhub page: https://hub.docker.com/repository/docker/peasoupio/inv
 
@@ -88,8 +94,8 @@ This how you would call Inv using Docker:
 FROM peasoupio/inv:0.6-beta-SNAPSHOT
 ENV INV_HOME /invfiles
 
-ADD ./my-inv-script-file /invfiles/
-ADD ./my-inv-script-file2 /invfiles/
+COPY ./my-inv-script-file /invfiles/
+COPY ./my-inv-script-file2 /invfiles/
 
 ENTRYPOINT ["inv", "run", *"]
 ```
