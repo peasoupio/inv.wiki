@@ -1,11 +1,6 @@
 *Composer* uses a JSON file to persist user-defined parameters value.  
-Each JSON file uses the SCM filename as its name. 
-It could also serve default values (with an init file).  
 
-This file stays at the root location of your `INV_HOME/parameters`.  
-
-Each parameter name and value are available for SCM hooks (look [here](https://github.com/peasoupio/inv/wiki/SCM-syntax))  
-
+## Synthax
 This is the syntax for a JSON file:    
 ```json
 {
@@ -23,3 +18,51 @@ An example:
     }
 }
 ```
+
+## Functioning
+Parameter's name and value are available for SCM hooks (look [here](https://github.com/peasoupio/inv/wiki/SCM-syntax)).
+It allows a user to influence the core behaviour of an SCM.
+Hence, an INV Groovy file.  
+In fact, you could pass a parameter's value through *Composer*, to the SCM Hook (let's say `init`), write a temporary file, then read it from your INV Groovy script file.
+A more complete example:
+myScm.json:
+```json
+{
+  "my-scm": {
+    "myParameters": "value"  
+  }
+}
+```
+myScm.groovy
+```groovy
+scm {
+    name "my-scm"
+    ...
+    hooks {
+        init """
+# Do the actual init (git clone, etc)
+echo ${myParameters} > temp
+"""
+    } 
+}
+```
+myINV.groovy
+```groovy
+inv {
+    name "my-inv"
+    ...
+    broadcast $inv.Something using {
+        ready {
+            // $pwd indicates the INV Groovy script location
+            // It should correspond to the SCM "path" computed or user-defined value. 
+            return new File($pwd, "temo").text
+        }   
+    }
+}
+```
+
+## Location
+Each JSON files are expected to be located at: `${ScmFileParent}/${ScmFileName}.json`.  
+Per example:  
+For the Scm Groovy script located at `/usr/local/etc/inv/scms/MyScmFile.groovy`, the JSON parameters file is expected to be located at `/usr/local/etc/inv/scms/MyScmFile.json`    
+>Extension ".groovy" is not required for the Groovy script file, but ".json" does for the parameters file.
