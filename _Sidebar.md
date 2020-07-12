@@ -2,8 +2,12 @@
 * [Quick example](https://github.com/peasoupio/inv/wiki/Quick-example)
 * How-to
   * [Installation](https://github.com/peasoupio/inv/wiki/Installation)
-  * [Use INV syntax](https://github.com/peasoupio/inv/wiki/INV-syntax)
-  * [Use SCM syntax](https://github.com/peasoupio/inv/wiki/SCM-syntax)
+  * INV syntax
+    * [Groovy INV syntax](https://github.com/peasoupio/inv/wiki/INV-groovy-syntax)
+    * [Yaml INV syntax](https://github.com/peasoupio/inv/wiki/INV-yaml-syntax)
+  * SCM syntax
+    * [Groovy SCM syntax](https://github.com/peasoupio/inv/wiki/SCM-groovy-syntax)
+    * [Yaml SCM syntax](https://github.com/peasoupio/inv/wiki/SCM-yaml-syntax)
   * [Composer settings file](https://github.com/peasoupio/inv/wiki/Composer-Settings-file)
   * [Composer parameter file](https://github.com/peasoupio/inv/wiki/Composer-Parameter-file)
 * Best-practices
