@@ -19,7 +19,7 @@ These are the available options:
 Inv.
 
 Usage:
-  inv (run|scm|syntax) [-d | -x] [-s] [-e <exclude>] <include>...
+  inv (run|scm|test|syntax) [-d | -x] [-s] [-e <exclude>] <include>...
   inv composer [-d | -x] [-s]
   inv init [-d | -x] [-s] <initFile>
   inv promote [<runIndex>] 
@@ -29,6 +29,7 @@ Usage:
 Options:
   run          Load and execute INV files.
   scm          Load and execute SCM files.
+  test         Load and execute a unit test script
   syntax       Test the syntax of an INV or SCM file.
   composer     Start Composer dashboard
   init         Start Composer dashboard from an SCM file.
