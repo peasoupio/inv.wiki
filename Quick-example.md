@@ -184,23 +184,23 @@ By reading the output log, without having the fine details, we can determine:
 * Who says (or give) what
 * More precisely, in our case, which instance server (barebone or under Kubernetes) hosts AppA and etc.
 
-### SCM
+### REPO (p.e Git, SVN, etc.)
 
 Yep, we thought about it.  
-*INV* is supporting **every** SCM which is accessible programmatically. This includes ```cvs, svn, tfs, git, Mercurial, ...```  
-For more information about the syntax of *SCM*, [read this](https://github.com/peasoupio/inv/wiki/Syntax-SCM).
+*INV* is supporting **every** source code manager which is accessible programmatically. This includes ```cvs, svn, tfs, git, Mercurial, ...```  
+For more information about the syntax of *REPO*, [read this](https://github.com/peasoupio/inv/wiki/Syntax-REPO).
 
 Here is an example using ```git``` to fetch our default implementation ```files```:  
-##### mySCMFile.groovy
+##### myREPOFile.groovy
 ```groovy
-scm {
+repo {
     name "default-files"
     path "choose your path..."
-    scm  "https://github.com/peasoupio/inv.git"
+    url  "https://github.com/peasoupio/inv.git"
     entry "defaults/files/inv.groovy"
     hooks {
         init {
-            "git clone ${scm}" .
+            "git clone ${url}" .
         }
         update {
             "git pull"

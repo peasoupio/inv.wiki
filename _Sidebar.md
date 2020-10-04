@@ -5,9 +5,9 @@
   * INV syntax
     * [Groovy INV syntax](https://github.com/peasoupio/inv/wiki/INV-groovy-syntax)
     * [Yaml INV syntax](https://github.com/peasoupio/inv/wiki/INV-yaml-syntax)
-  * SCM syntax
-    * [Groovy SCM syntax](https://github.com/peasoupio/inv/wiki/SCM-groovy-syntax)
-    * [Yaml SCM syntax](https://github.com/peasoupio/inv/wiki/SCM-yaml-syntax)
+  * REPO syntax
+    * [Groovy REPO syntax](https://github.com/peasoupio/inv/wiki/REPO-groovy-syntax)
+    * [Yaml REPO syntax](https://github.com/peasoupio/inv/wiki/REPO-yaml-syntax)
   * [Composer settings file](https://github.com/peasoupio/inv/wiki/Composer-Settings-file)
   * [Composer parameter file](https://github.com/peasoupio/inv/wiki/Composer-Parameter-file)
 * Best-practices

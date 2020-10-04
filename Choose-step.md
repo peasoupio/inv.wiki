@@ -4,9 +4,9 @@ This step allow you to select (or un-select) with INV you want to work with.
 There are three ways to select INV(s):
 * INV
 * broadcast
-* SCM
+* REPO
 > 'Owners' and 'Broadcasts' are only available when a 'run.txt' is present when Composer has booted.
-> 'SCM' is always available
+> 'REPO' is always available
 > When a 'run.txt' is present, 'INV' is the default view.
 
 Upon selecting, each choice are saved within the "settings.json" file (at `INV_HOME`location).  

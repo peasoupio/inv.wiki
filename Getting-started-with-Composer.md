@@ -12,7 +12,7 @@ So basically:
 #### 1. Booting the default Composer environment
 To follow the explanation, you can use this `init.groovy` along the command `inv init [location of init.groovy]`:
 ```groovy
-scm {
+repo {
     name "main"
 
     path "[WHEREVER YOU WANT]"
@@ -22,8 +22,8 @@ scm {
         init """
 git clone -b release/0.6-beta ${src} ./gitExtract
 
-mkdir ./scms
-mv ./gitExtract/src/main/example/composer/scms/* ./scms
+mkdir ./repos
+mv ./gitExtract/src/main/example/composer/repos/* ./repos
 
 rm -rf ./gitExtract
 """
@@ -32,7 +32,6 @@ rm -rf ./gitExtract
 ```
 Upon executing the command, you should see this output on your terminal:
 ```
-Reading from '[...]\scms' [====================] 100% (3/3)
 Checking for 'run.txt'...
 Not present right now.
 Ready and listening on http://localhost:8080
@@ -47,7 +46,7 @@ and then
 
 Composer uses **steps** to mark progression from choosing to promoting.  
 * [Choose step](https://github.com/peasoupio/inv/wiki/Choose-step): Choose your INVs
-* [Configure step](https://github.com/peasoupio/inv/wiki/Configure-step): Configure your parameters and scms
+* [Configure step](https://github.com/peasoupio/inv/wiki/Configure-step): Configure your parameters and repos
 * [Install step](https://github.com/peasoupio/inv/wiki/Install-step): Generate and install your freshly new INV ecosystem
 * [Review step](https://github.com/peasoupio/inv/wiki/Review-step): Review added or missing broadcasts
 * [Promote step](https://github.com/peasoupio/inv/wiki/Promote-step): Promote latest run

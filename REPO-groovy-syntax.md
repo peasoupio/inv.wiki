@@ -1,13 +1,13 @@
 *INV*'s has its own DSL using the *Groovy* framework.  
 
-This is the syntax for implementing an *SCM*:
+This is the syntax for implementing an *REPO*:
 ```groovy
 /**
     Adds a new debugging message.
-    It is available in the whole script scope. Thus, inside any SCM.
+    It is available in the whole script scope. Thus, inside any REPO.
     
     Per example:    
-        scm {
+        repo {
             ...
             ask {
                 debug "Something"
@@ -21,16 +21,16 @@ This is the syntax for implementing an *SCM*:
 debug("My message")
 
 /**
-    Creates a new SCM object to be processed.
+    Creates a new REPO object to be processed.
     
     @optional
     @type Closure
     @default None, value required
 */
-scm {
+repo {
 
     /**
-        Defines the name of the new SCM object.
+        Defines the name of the new REPO object.
 
         name is accessible within hooks and asks statement by inserting ${name}
         Per example: 
@@ -45,7 +45,7 @@ scm {
     name "MyName"
 
     /**
-        Defines the path for this SCM.
+        Defines the path for this REPO.
         If available, INV_HOME is ALWAYS appended at the start of this path.
         Per example:
             INV_HOME = "/home/jenkit"
@@ -76,7 +76,7 @@ scm {
 
     /**
         Defines the source access point.
-        It can be the git http or ssh address, same thing for SVN and the other SCM tool.
+        It can be the git http or ssh address, same thing for SVN and the others.
 
         src is accessible within hooks and ask statement by inserting ${src}
         Per example: 
@@ -91,7 +91,7 @@ scm {
     src "https://...."
 
     /**
-        Defines the entry point(s) for this SCM.
+        Defines the entry point(s) for this REPO.
         When "init" hook is completed successfully, entry point files are expected to be available in the path filesystem.
         Entry point, with the path (see above), the full path for INV to process INV files.
 
@@ -136,8 +136,8 @@ entry2.groovy
     timeout 30000
 
     /**
-        Defines the ask statement for this SCM.
-        It allows predefining questions for the end-user upon using this SCM.
+        Defines the ask statement for this REPO.
+        It allows predefining questions for the end-user upon using this REPO.
         
         It is quite useful when you want the user to choose the source and target branch during hook's init.
 
@@ -150,9 +150,8 @@ entry2.groovy
     ask {
     
         /**
-            Defines a parameter to the SCM.
+            Defines a parameter to the REPO.
             Upon resolution by the end-user, each resolved parameter is available inside hooks
-
 
             Per example:
                 ask {
@@ -289,7 +288,7 @@ Returning NON-EMPTY String means the returned value will be shown to the end-use
 
     /**
         Defines a hook statement.
-        This statement allows defining String commands for events during the processing of this SCM.
+        This statement allows defining String commands for events during the processing of this REPO.
 
         @required
         @type Closure
@@ -298,7 +297,7 @@ Returning NON-EMPTY String means the returned value will be shown to the end-use
     hooks {
         
         /**
-            Defines the init event commands for this SCM.
+            Defines the init event commands for this REPO.
             It handles single or multiple lines of commands.
 
             It is raised when path (or ${path), see above) DOES NOT EXIST on the filesystem.
@@ -324,7 +323,7 @@ git clone ${src}
 """
 
         /**
-            Defines the update event commands for this SCM.
+            Defines the update event commands for this REPO.
             It handles single or multiple lines of commands.
     
             It is raised when path (or ${path), see above) EXISTS on the filesystem.
@@ -354,4 +353,4 @@ git pull
     }
 }
 ```
-For more examples, check [here](https://github.com/peasoupio/inv/tree/master/examples/composer/scms) 
+For more examples, check [here](https://github.com/peasoupio/inv/tree/master/examples/composer/repos) 

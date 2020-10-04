@@ -18,7 +18,7 @@ This is where Inv comes into the play.
 
 ## What?
 
-Inv helps you to get through your own ecosystem. Sometimes people quit, get a promotion, documentation is lacking, you're working with legacy's legacy. Inv is a multi-purpose automation tool to connect all your _Network Valuable_ together and sync their respective process together. Inv allows writing efficient, simple to use script instructions to sequence, to keep, to check and to automate your internal processes for which will take care of your ecosystem. Script your _Network Valuables_ has each one of them were web services. Also, since Inv uses scripts, it's easy to manage under an SCM with all your other apps. In the end, your source code is the only valid source of information about your ecosystem.
+Inv helps you to get through your own ecosystem. Sometimes people quit, get a promotion, documentation is lacking, you're working with legacy's legacy. Inv is a multi-purpose automation tool to connect all your _Network Valuable_ together and sync their respective process together. Inv allows writing efficient, simple to use script instructions to sequence, to keep, to check and to automate your internal processes for which will take care of your ecosystem. Script your _Network Valuables_ has each one of them were web services. Also, since Inv uses scripts, it's easy to manage under an REPO with all your other apps. In the end, your source code is the only valid source of information about your ecosystem.
 
 Let's drill down an example
 

@@ -11,7 +11,7 @@ This is the syntax for the `settings.json` file:
   },
   "staged": {
     "ids": [ "@type ArrayString, @desc Gather all selected broadcast ids"],
-    "scms": [ "@type ArrayString, @desc Gather all selected SCM name"]  
+    "repos": [ "@type ArrayString, @desc Gather all selected REPO name"]  
   }  
 }
 ```

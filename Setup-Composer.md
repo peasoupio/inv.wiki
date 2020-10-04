@@ -28,33 +28,33 @@ By default, it is using port `8080`.
 Composer is ready to use when `Ready!` is printed to your command prompt (or stdout).
 Default URL for Composer is:  `http://localhost:8080`  
 
-## Start with an SCM
-Starting Composer with an SCM allows a cyclic evolution of your INV configurations which would follow your ecosystem evolution.  
-Before using starting Composer with an SCM, you must have
-* Have an SCM file. Check [here](https://github.com/peasoupio/inv/wiki/SCM-syntax) how to make one.
-* The SCM file requires at least **ONE** repository named `main`. Per example:
+## Start with a REPO
+Starting Composer with a REPO enables the continuous integration feature of your INV configurations. It is enabled by conception, not by any particular configuration.  
+Before using starting Composer with an REPO, you must have: 
+* Have an REPO file. Check [here](https://github.com/peasoupio/inv/wiki/REPO-syntax) how to make one.
+* The REPO file requires at least **ONE** repository named `main`. Per example:
 ```groovy
-scm {
+repo {
     name 'main'
     ...
 }
 ``` 
 **IMPORTANT**: A defined `path`is also highly recommended.
     
-Here is how to start Composer with an SCM: `inv init myScm.groovy`
+Here is how to start Composer with an REPO: `inv init myRepo.groovy`
 
 Upon a successful configuration, Composer will start using the default URL `http://localhost:8080`.
-Also, it will use the path of the "main" repository described within the SCM file as its INV_HOME.  
+Also, it will use the path of the "main" repository described within the REPO file as its INV_HOME.  
 Per example: 
 ```groovy
-scm {
+repo {
     name 'main'
     path 'my/path'
 }
 ```
-would resolve SCM path to `./my/path` without a pre-defined INV_HOME environment variable.  
+would resolve REPO path to `./my/path` without a pre-defined INV_HOME environment variable.  
 This path will be given to Composer to use as its INV_HOME.  
-This behavior makes sure Composer uses configuration files within the SCM repository.
+This behavior makes sure Composer uses configuration files within the REPO repository.
 
 
 ## File structure
@@ -67,6 +67,6 @@ Upon further usage, this is what you should expect to exist on your Composer fol
   
 `.runs/`, lists all execution done using Composer. See [here](https://github.com/peasoupio/inv/wiki/Install-step) for more information.  
   
-`scms/`, gathers SCM files Composer can work with. SCM file should be added manually.  
+`repos/`, gathers REPO files Composer can work with. REPO file should be added manually.  
   
-`parameters/`, gather your inputs for SCM parameters for each SCM file.  See [here](https://github.com/peasoupio/inv/wiki/Configure-step) for more information. 
+`parameters/`, gather your inputs for REPO parameters for each REPO file. See [here](https://github.com/peasoupio/inv/wiki/Configure-step) for more information. 
