@@ -15,7 +15,6 @@ To follow the explanation, you can use this `init.groovy` along the command `inv
 repo {
     name "main"
 
-    path "[WHEREVER YOU WANT]"
     src "https://github.com/peasoupio/inv.git"
 
     hooks {
@@ -56,3 +55,34 @@ Composer uses **steps** to mark progression from choosing to promoting.
  The step selector does not block upon validations.  
  You can go from the first to the last step in one go without doing anything.  
  **Make sure** you use it properly.
+ 
+ 
+ ### How to start Composer with actual REPO files ?
+ At the current location where you execute Composer OR at the root of your init REPO, you must include a `hrefs` folder.
+ Inside this folder, you will include a file ending with ".href" for each of your REPO you want to include.
+ Inside each file, you will put the URL of your REPO file. 
+ >Only the first line of hte file is checked
+ 
+ An example:
+ ```
+./
+    hrefs/
+        net.repo.href // content: https://raw.githubusercontent.com/peasoupio/inv-repo/feature/0.1-beta/net/http/repo.yml 
+```
+
+When Composer boots and sees an HREF file inside the `hrefs` folder, it will download the actual file and place it inside the `.repos` folder at the current location.
+> The `.repos` folder will include the REPO file definition, the REPO parameters file and the REPO actual source files
+
+### Init REPO file structure
+An init REPO file structure could look like this:
+```
+http://my.git/repo.git/
+    run.txt                  // Latest valid run log file
+    settings.json            // Composer settings file
+    .gitignore               // Gitignore file to exclude all but *-values.json files from the .repos folder
+    hrefs/
+        my-repo.href         // HREF to include by default a REPO
+    .repos
+        my-repo-values.json  // Parameter file for the actual REPO file
+```
+>You could use the `inv init create` command to create this file structure

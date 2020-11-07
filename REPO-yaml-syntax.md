@@ -17,9 +17,6 @@ repo:
     # Equivalent to the Groovy DSL 'repo.src()'
     src: https://github.com/spring-guides/gs-spring-boot.git
 
-    # Equivalent to the Groovy DSL 'repo.entry()'
-    entry: myEntry
-
     # Equivalent to the Groovy DSL 'repo.timeout()'
     timeout: 30000
 

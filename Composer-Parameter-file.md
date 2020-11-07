@@ -19,7 +19,7 @@ An example:
 }
 ```
 
-## Functioning
+## How it works
 Parameter's name and value are available for REPO hooks (look [here](https://github.com/peasoupio/inv/wiki/REPO-syntax)).
 It allows a user to influence the core behaviour of an REPO.
 Hence, an INV Groovy file.  
@@ -62,7 +62,7 @@ inv {
 ```
 
 ## Location
-Each JSON files are expected to be located at: `${RepoFileParent}/${RepoFileName}.json`.  
+Each JSON files are expected to be located at: `${RepoFileParent}/${RepoFileName}-values.json`.  
 Per example:  
-For the Repo Groovy script located at `/usr/local/etc/inv/repos/MyRepoFile.groovy`, the JSON parameters file is expected to be located at `/usr/local/etc/inv/repos/MyRepoFile.json`    
+For the Repo Groovy script located at `/usr/local/etc/inv/repos/MyRepoFile.groovy`, the JSON parameters file is expected to be located at `/usr/local/etc/inv/repos/MyRepoFile-values.json`    
 >Extension ".groovy" is not required for the Groovy script file, but ".json" does for the parameters file.

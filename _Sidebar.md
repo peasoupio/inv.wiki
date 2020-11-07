@@ -2,12 +2,13 @@
 * [Quick example](https://github.com/peasoupio/inv/wiki/Quick-example)
 * How-to
   * [Installation](https://github.com/peasoupio/inv/wiki/Installation)
-  * INV syntax
+  * INV
     * [Groovy INV syntax](https://github.com/peasoupio/inv/wiki/INV-groovy-syntax)
     * [Yaml INV syntax](https://github.com/peasoupio/inv/wiki/INV-yaml-syntax)
-  * REPO syntax
+  * REPO
     * [Groovy REPO syntax](https://github.com/peasoupio/inv/wiki/REPO-groovy-syntax)
     * [Yaml REPO syntax](https://github.com/peasoupio/inv/wiki/REPO-yaml-syntax)
+    * [REPO file structure](https://github.com/peasoupio/inv/wiki/REPO-file-structure)
   * [Composer settings file](https://github.com/peasoupio/inv/wiki/Composer-Settings-file)
   * [Composer parameter file](https://github.com/peasoupio/inv/wiki/Composer-Parameter-file)
 * Best-practices

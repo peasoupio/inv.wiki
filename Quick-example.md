@@ -194,10 +194,9 @@ Here is an example using ```git``` to fetch our default implementation ```files`
 ##### myREPOFile.groovy
 ```groovy
 repo {
-    name "default-files"
-    path "choose your path..."
+    name "inv"    
     url  "https://github.com/peasoupio/inv.git"
-    entry "defaults/files/inv.groovy"
+
     hooks {
         init {
             "git clone ${url}" .

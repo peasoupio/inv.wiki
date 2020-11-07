@@ -45,32 +45,11 @@ repo {
     name "MyName"
 
     /**
-        Defines the path for this REPO.
-        If available, INV_HOME is ALWAYS appended at the start of this path.
-        Per example:
-            INV_HOME = "/home/jenkit"
-            path "my/path"
-        would resolve to : /home/jenkit/my/path
-        If NOT available, current process working folder (a.k.a ./) is used.
-        Per example :
-            path "my/path"
-        would resolve to : ./my/path
-
-        Path CAN be not existing upon processing, but it acts as a flag to indicate which hook to process.
-
-        If path is not existent, "init" is called.
-        If path is existent, "update" is called.
-
-        path is accessible within hooks and ask statement by inserting ${path}
-        NOTE: ${path} is an instance of java.io.File, not String
-        Per example: 
-            hooks {
-                init "mkdir ${path.absolutePath}"
-            }
+        Defines the path WITHIN the repository path to lookup for source files.
 
         @optional
         @type String
-        @default INV_HOME if available, otherwise current process working folder (a.k.a ./)
+        @default .inv
     */
     path "./my/path/..."
 
@@ -90,35 +69,6 @@ repo {
     */
     src "https://...."
 
-    /**
-        Defines the entry point(s) for this REPO.
-        When "init" hook is completed successfully, entry point files are expected to be available in the path filesystem.
-        Entry point, with the path (see above), the full path for INV to process INV files.
-
-        entry support multiple lines for multiple entry points.
-        Empty lines are skipped.
-        Per example:
-        entry '''
-Entry1.groovy
-Entry2.groovy
-'''
-
-        entry is accessible within hooks and ask statement by inserting ${entry}
-        NOTE: ${path} is an instance of Collection<String>, not String
-        Per example: 
-            hooks {
-                init "echo 'my entry is ${entry[0]}'"
-            }
-
-        @optional
-        @type String
-        @default None, value required
-    */
-    entry "inv.groovy"
-    entry """
-entry1.groovy
-entry2.groovy
-"""
     /**
         Defines the hooks commands execution timeout threshold in milliseconds.
         By default, the timeout is 60000.
