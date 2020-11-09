@@ -56,6 +56,10 @@ Composer uses **steps** to mark progression from choosing to promoting.
  You can go from the first to the last step in one go without doing anything.  
  **Make sure** you use it properly.
  
+ ### How to use SSL with Composer ?
+ Before executing with the commands `inv composer` or `inv init run ...`, you must define the following environment variables:
+ * `INV_SSL_KEYSTORE`: SSL keystore location.
+ * `INV_SSL_PASSWORD`: SSL keystore password.
  
  ### How to start Composer with actual REPO files ?
  At the current location where you execute Composer OR at the root of your init REPO, you must include a `hrefs` folder.
