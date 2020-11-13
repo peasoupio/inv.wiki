@@ -105,12 +105,13 @@ inv {
         @param id
             Sets the unique identifier.             
     
-            @type Object, Map
+            @type Object, Map, Closure
             @default By default, identifier uses the String "undefined".
     */
     broadcast { MyBroadcastStatement }
     broadcast { MyBroadcastStatement("myFirstId") }
     broadcast { MyBroadcastStatement(myId: 1) }
+    broadcast { MyRequireStatement { myId: $previousResponse } }
 
     /**
         Defines a broadcast statement using specific options and events
@@ -125,11 +126,12 @@ inv {
             Same as the shorthanded version using the syntax 'inv.MyName(myId)', but does not have a default value.
             
             @optional
-            @type Object, Map
+            @type Object, Map, Closure
             @default None, value required
         */
         id "String"
         id myMap
+        id { $previousResponse }
 
         /**
             Defines the markdown description for this broadcast statement.
@@ -188,34 +190,43 @@ inv {
         @param id
             Sets the unique identifier.             
     
-            @type Object, Map
+            @type Object, Map, Closure
             @default By default, identifier uses the String "undefined".
     */
     require { MyRequireStatement }
     require { MyRequireStatement("myFirstId") }
     require { MyRequireStatement(myId: 1) }
+    require { MyRequireStatement { myId: $previousResponse } }
 
     /**
-        Defines a requirement statement for which the broadcast "response" is automatically referenced by 
-        a property (below it is "$myResponse").
-        It is a sub-option of the require statement.
-        The property is available in the NEXT scope. This includes step().
-        Will work:
-            require { Something } into '$something'
-            broadcast { Else } using {
-                ready {
-                    $something...
-                }
-            }
-        Will NOT work:
-            require { Something } into '$something'
-            require { Else($something...) }
+        Defines a requirement statement for which the broadcast "response" is automatically avaiable by 
+        calling a property.
+        You may use the 'into' option with others, such as 'using'.        
+        By convention, the name of the property should starts with an '$' symbol. 
+        You may also use the property to chain statements. 
 
-        By convention, you should add "$" before the name. 
+        Per example:
+            Will work:
+                require { Something }
+                broadcast { Else { $Something }
+
+            Will work:
+                require { Something } into '$something'
+                broadcast { Else } using {
+                    ready {
+                        $something...
+                    }
+                }
+
+            Will NOT work:
+                require { Something } into '$something'
+                require { Else($something...) }
     
         @optional
         @type String
-        @default None, value required
+        @default Yes, it uses the statement's name with a preceding '$'.
+                 Per example "require { Something }", would give '$Something'. 
+                 It is case sensitive 
     */ 
     require { MyRequireStatement } into "$myResponse"
 
@@ -232,11 +243,12 @@ inv {
             Sames as the shorthanded version using the syntax 'inv.MyName(myId)', but does not have a default value.
             
             @optional
-            @type Object, Map
+            @type Object, Map, Closure
             @default None, value required
         */
         id "String"
         id myMap
+        id { $previousResponse }
 
         /**
             Defines the markdown description for this require statement.
@@ -326,7 +338,21 @@ inv {
         Defines a new step that acts as a "group wait".
         It is raised only when ALL previous statements (require or broadcast) are met.
     
-        It is a way to generate dynamic statements using previous statement responses.
+        It is a way to execute arbitrary code between a bunch of statements.
+        
+        You can have an embedded step inside another step.
+        it could help with conditioning a step depending on the current INV state. 
+        Embedded steps are added at the end of the step list.
+        Per example, these are equivalent:
+            Example1:
+                step {
+                    step { }
+                }
+            Example2:
+                step {
+                }    
+                step {
+                }
 
         @optional
         @type Closure
