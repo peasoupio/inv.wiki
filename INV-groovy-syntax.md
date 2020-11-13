@@ -16,7 +16,7 @@ This is the syntax for implementing an *INV*:
 
     @optional
     @type Object
-    @default None, value required
+    @default None, a value is required
 */
 debug("My message")
 
@@ -25,7 +25,7 @@ debug("My message")
     
     @optional
     @type Closure
-    @default None, value required
+    @default None, a value is required
 */
 inv {
     /**
@@ -43,7 +43,7 @@ inv {
         
         @optional
         @type String
-        @default None, value required
+        @default None, a value is required
     */
     path "./my/path/..."
 
@@ -52,7 +52,7 @@ inv {
         
         @optional
         @type String
-        @default None, value required
+        @default None, a value is required
     */
     markdown "My markdown description"
 
@@ -62,7 +62,7 @@ inv {
 
         @optional
         @type Boolean
-        @default None, value required
+        @default None, a value is required
     */
     pop false
     
@@ -72,7 +72,7 @@ inv {
     
         @optional
         @type Boolean
-        @default None, value required
+        @default None, a value is required
     */
     tail false
 
@@ -89,7 +89,7 @@ inv {
 
         @optional
         @type Map<String, String>
-        @default None, value required
+        @default None, a value is required
     */
     tags([my: 'tag'])
 
@@ -118,7 +118,7 @@ inv {
         It is a sub-option of the shorthanded broadcast statement.
     
         @type Object
-        @default None, value required
+        @default None, a value is required
     */
     broadcast { MyBroadcastStatement } using {
     
@@ -127,7 +127,7 @@ inv {
             
             @optional
             @type Object, Map, Closure
-            @default None, value required
+            @default None, a value is required
         */
         id "String"
         id myMap
@@ -138,7 +138,7 @@ inv {
             
             @optional
             @type String
-            @default None, value required
+            @default None, a value is required
         */
         markdown "My markdown description"
         
@@ -170,7 +170,7 @@ inv {
     
             @optional
             @type Closure
-            @default None, value required
+            @default None, a value is required
             @return A Map object. Null is allowed.
         */
         ready { 
@@ -235,7 +235,7 @@ inv {
         It is a sub-option of the shorthanded require statement.
     
         @type Object
-        @default None, value required
+        @default None, a value is required
     */
    require { MyRequireStatement } using {
     
@@ -244,7 +244,7 @@ inv {
             
             @optional
             @type Object, Map, Closure
-            @default None, value required
+            @default None, a value is required
         */
         id "String"
         id myMap
@@ -255,7 +255,7 @@ inv {
             
             @optional
             @type String
-            @default None, value required
+            @default None, a value is required
         */
         markdown "My markdown description"
     
@@ -269,7 +269,7 @@ inv {
 
             @optional
             @type Boolean
-            @default None, value required
+            @default None, a value is required
         */
         unbloatable Boolean
     
@@ -289,7 +289,7 @@ inv {
             
             @optional
             @type Boolean
-            @default None, value required
+            @default None, a value is required
         */
         defaults Boolean
   
@@ -305,7 +305,7 @@ inv {
 
             @optional
             @type Closure
-            @default None, value is required
+            @default None, a value is required
         */
         resolved { 
             // Your code...          
@@ -316,7 +316,7 @@ inv {
 
             @optional
             @type Closure
-            @default None, value is required
+            @default None, a value is required
         */
         unresolved {
             // Your code here...
@@ -328,7 +328,7 @@ inv {
     
         @optional
         @type Closure
-        @default None, value required
+        @default None, a value is required
     */
     ready {
         // Your code here...
@@ -356,7 +356,7 @@ inv {
 
         @optional
         @type Closure
-        @default None, value required
+        @default None, a value is required
     */
     step {
         // Your code here...
@@ -386,7 +386,7 @@ inv {
             }
     
         @optional
-        @default None, value require
+        @default None, a value is required
     
         @param scope
                 Sets the scope.

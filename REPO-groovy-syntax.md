@@ -16,7 +16,7 @@ This is the syntax for implementing an *REPO*:
 
     @optional
     @type Object
-    @default None, value required
+    @default None, a value is required
 */
 debug("My message")
 
@@ -25,7 +25,7 @@ debug("My message")
     
     @optional
     @type Closure
-    @default None, value required
+    @default None, a value is required
 */
 repo {
 
@@ -40,7 +40,7 @@ repo {
     
         @required
         @type String
-        @default None, value required
+        @default None, a value is required
     */
     name "MyName"
 
@@ -65,7 +65,7 @@ repo {
 
         @optional
         @type String
-        @default None, value required
+        @default None, a value is required
     */
     src "https://...."
 
@@ -81,7 +81,7 @@ repo {
 
         @optional
         @type Integer
-        @default None, value required
+        @default None, a value is required
     */
     timeout 30000
 
@@ -95,7 +95,7 @@ repo {
 
         @optional
         @type Closure
-        @default None, value required
+        @default None, a value is required
     */
     ask {
     
@@ -161,7 +161,7 @@ git push ${target}:${target}
     
                     @optional
                     @type List<String>
-                    @default None, value required
+                    @default None, a value is required
     
                 @option command
                     Sets a command that provides values.
@@ -209,7 +209,7 @@ Returning NON-EMPTY String means the returned value will be shown to the end-use
             
                     @optional
                     @type Closure
-                    @default None, value required
+                    @default None, a value is required
                     @return A String representation of what to show to the end-user
     
                 @option filterRegex
@@ -229,7 +229,7 @@ Returning NON-EMPTY String means the returned value will be shown to the end-use
             
                     @optional
                     @type String (using Regular Expression syntax /../)
-                    @default None, value required
+                    @default None, a value is required
 
         */
         parameter "command", "description", "defaultValue", "values", "filter"
@@ -242,7 +242,7 @@ Returning NON-EMPTY String means the returned value will be shown to the end-use
 
         @required
         @type Closure
-        @default None, value required
+        @default None, a value is required
     */
     hooks {
         
@@ -267,7 +267,7 @@ git clone ${src}
 
             @required
             @type String
-            @default None, value required
+            @default None, a value is required
         */
         init """
 """
@@ -290,7 +290,7 @@ git pull
 
             @optional
             @type String
-            @default None, value required
+            @default None, a value is required
         */
         pull """
 """
