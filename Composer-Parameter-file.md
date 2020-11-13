@@ -51,7 +51,7 @@ myINV.groovy
 inv {
     name "my-inv"
     ...
-    broadcast $inv.Something using {
+    broadcast { Something } using {
         ready {
             // $pwd indicates the INV Groovy script location
             // It should correspond to the REPO "path" computed or user-defined value. 

@@ -34,10 +34,10 @@ Ok:
  ```groovy
 inv {
     ...
-    broadcast $inv.Something using {
+    broadcast { Something } using {
         ready {[
             publishElse: {
-                broadcast $inv.Else
+                broadcast { Else }
             }           
         ]}   
     }
@@ -47,10 +47,10 @@ Not ok:
 ```groovy
 inv {
     ...
-    broadcast $inv.Something using {
+    broadcast { Something } using {
         ready {[
             getElse: {
-                broadcast $inv.Else
+                broadcast { Else }
             }           
         ]}   
     }
@@ -62,10 +62,10 @@ Ok:
  ```groovy
 inv {
     ...
-    broadcast $inv.Something using {
+    broadcast { Something } using {
         ready {[
             needElse: {
-                require $inv.Else
+                require { Else }
             }           
         ]}   
     }
@@ -75,10 +75,10 @@ Not ok:
 ```groovy
 inv {
     ...
-    broadcast $inv.Something using {
+    broadcast { Something } using {
         ready {[
             requireElse: {
-                require $inv.Else
+                require { Else }
             }           
         ]}   
     }

@@ -29,7 +29,7 @@ Bellow is a *rendering* of our previous example statements:
 inv {
     name "ServerA"
 
-    broadcast $inv.Server using {
+    broadcast { Server } using {
         id name: "server-a"
         ready {
             return [
@@ -48,7 +48,7 @@ inv {
 inv {
     name "ServerB"
 
-    broadcast $inv.Server using {
+    broadcast { Server } using {
         id name: "server-b"
         ready {
             return [
@@ -64,7 +64,7 @@ inv {
 inv {
     name "Kubernetes"
 
-    require $inv.Server using {
+    require { Server } using {
         id name: "server-a"
 
         resolved {
@@ -74,7 +74,7 @@ inv {
         }
     }
 
-    broadcast $inv.Kubernetes using {
+    broadcast { Kubernetes } using {
         ready {
             return [
                     http      : "http://my-kubernetes.my.host.com",
@@ -93,7 +93,7 @@ inv {
 inv {
     name "appA"
 
-    require $inv.Kubernetes using {
+    require { Kubernetes } using {
         resolved {
             response.installPod("my-mod-for-app-3")
         }
@@ -106,9 +106,9 @@ inv {
 inv {
     name "iis"
 
-    require $inv.Server(name: "server-a")
+    require { Server(name: "server-a") }
 
-    broadcast $inv.IIS using {
+    broadcast { IIS } using {
         ready {
             return [
                     deploy: {webApp ->
@@ -125,7 +125,7 @@ inv {
 inv {
     name "appB"
 
-    require $inv.IIS using {
+    require { IIS } using {
         resolved {
             response.deploy("my-web-app")
         }

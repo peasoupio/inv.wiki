@@ -26,7 +26,7 @@ inv:
         # Equivalent to the Groovy DSL 'inv.broadcast()'
       - broadcast:
           
-          # Equivalent to the Groovy DSL '$inv.[name]()'
+          # Equivalent to the Groovy DSL '{ [name]() }'
           name: Server
           
           # Equivalent to the Groovy DSL 'inv.broadcast().using().id()'
@@ -45,7 +45,7 @@ inv:
         # Equivalent to the Groovy DSL 'inv.require()'
       - require:
 
-          # Equivalent to the Groovy DSL '$inv.[name]()'
+          # Equivalent to the Groovy DSL '{ [name] }'
           name: Server
           
           # Equivalent to the Groovy DSL 'inv.require().using().id()'

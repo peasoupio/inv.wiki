@@ -85,7 +85,7 @@ inv {
         Tags are also available as a property.
         Per example:
             tags(myType: 'type1') 
-            require $inv.Type(tags.myType) 
+            require { Type(tags.myType) } 
 
         @optional
         @type Map<String, String>
@@ -108,9 +108,9 @@ inv {
             @type Object, Map
             @default By default, identifier uses the String "undefined".
     */
-    broadcast $inv.MyBroadcastStatement
-    broadcast $inv.MyBroadcastStatement("myFirstId")
-    broadcast $inv.MyBroadcastStatement(myId: 1)
+    broadcast { MyBroadcastStatement }
+    broadcast { MyBroadcastStatement("myFirstId") }
+    broadcast { MyBroadcastStatement(myId: 1) }
 
     /**
         Defines a broadcast statement using specific options and events
@@ -119,7 +119,7 @@ inv {
         @type Object
         @default None, value required
     */
-    broadcast $inv.MyBroadcastStatement using {
+    broadcast { MyBroadcastStatement } using {
     
         /**
             Same as the shorthanded version using the syntax 'inv.MyName(myId)', but does not have a default value.
@@ -191,9 +191,9 @@ inv {
             @type Object, Map
             @default By default, identifier uses the String "undefined".
     */
-    require $inv.MyRequireStatement
-    require $inv.MyRequireStatement("myFirstId")
-    require $inv.MyRequireStatement(myId: 1)
+    require { MyRequireStatement }
+    require { MyRequireStatement("myFirstId") }
+    require { MyRequireStatement(myId: 1) }
 
     /**
         Defines a requirement statement for which the broadcast "response" is automatically referenced by 
@@ -201,15 +201,15 @@ inv {
         It is a sub-option of the require statement.
         The property is available in the NEXT scope. This includes step().
         Will work:
-            require $inv.Something into '$something'
-            broadcast $inv.Else using {
+            require { Something } into '$something'
+            broadcast { Else } using {
                 ready {
                     $something...
                 }
             }
         Will NOT work:
-            require $inv.Something into '$something'
-            require $inv.Else($something...)
+            require { Something } into '$something'
+            require { Else($something...) }
 
         By convention, you should add "$" before the name. 
     
@@ -217,7 +217,7 @@ inv {
         @type String
         @default None, value required
     */ 
-    require $inv.MyRequireStatement into "$myResponse"
+    require { MyRequireStatement } into "$myResponse"
 
     /**
         Defines a requirement statement using specific options and events
@@ -226,7 +226,7 @@ inv {
         @type Object
         @default None, value required
     */
-   require $inv.MyRequireStatement using {
+   require { MyRequireStatement } using {
     
         /**
             Sames as the shorthanded version using the syntax 'inv.MyName(myId)', but does not have a default value.
