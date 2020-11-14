@@ -22,7 +22,7 @@ For more information about the syntax of *INV*, [read this](https://github.com/p
 Think of your *INV*'s as individuals that are working together in a production chain.  
 Ask yourself "who does what" and "who tells what".  
 
-Bellow is a *rendering* of our previous example statements:   
+Bellow is a working prototype of our previous example statements:   
 
 ###### serverA.groovy
 ```groovy
@@ -42,22 +42,27 @@ inv {
     }
 }
 ```
+> A short-handed version would look like this:
+> ```groovy
+> inv {
+>     name "ServerA"
+> 
+>     broadcast { Server(name: "server-a" } using {
+>        ready {[
+>            host: "10.22.99.999",
+>            install: { service ->
+>                println "Installing service ${service} on 10.22.99.999"
+>            }
+>        ]}
+>    }
+>}
+> ```
 
-###### serverB.groovy 
-```groovy
-inv {
-    name "ServerB"
+> Also, here, the `install` method only prints a message to the console.  
+> In a real life scenario, you would execute a real process using something similar to:
+> `"apt-get ${service}".execute()`.  
+> Learn more about Groovy process facilitators [here](https://groovy-lang.org/groovy-dev-kit.html#process-management)  
 
-    broadcast { Server } using {
-        id name: "server-b"
-        ready {
-            return [
-                    host: "10.22.99.998",
-            ]
-        }
-    }
-}
-```
 
 ###### kubernetes.groovy 
 ```groovy
@@ -96,6 +101,22 @@ inv {
     require { Kubernetes } using {
         resolved {
             response.installPod("my-mod-for-app-3")
+        }
+    }
+}
+```
+
+###### serverB.groovy 
+```groovy
+inv {
+    name "ServerB"
+
+    broadcast { Server } using {
+        id name: "server-b"
+        ready {
+            return [
+                    host: "10.22.99.998",
+            ]
         }
     }
 }
@@ -141,17 +162,19 @@ inv {
 #### Default implementations:
 *INV* comes with default implementations, such as "files (I/O), http, ..."  
 It serves mostly as concrete examples of how you could implement things, but you could use them in your ecosystem as well.  
-You can see them at [here](https://github.com/peasoupio/inv/tree/master/defaults)
+You can see them at [here](https://github.com/peasoupio/inv-public-repo)
 
 ### Third step: How to run?
 
 You may use the **command-line** utility (see at the top for available commands).  
 You may also use the Web Platform named **INV Composer** for a more elegant and accompanied path.  
  
-Here's our example using the command-line utility:   
+Here's our example above using the command-line utility:   
 ```
-inv run ./example/githubHomepage/*.groovy
-```  
+git clone https://github.com/peasoupio/inv.git
+inv run examples/githubHomepage/vars/*.groovy
+```
+> Make sure `mvn` is installed and available
 
 This command would generate the following output:   
 ```

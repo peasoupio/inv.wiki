@@ -112,8 +112,10 @@ repo {
                     init """
 git clone -b ${source} ${src}
 git checkout -b ${target}
-git push ${target}:${target} 
+git push ${target}:${target}
+"""
                 }
+
             This is a simple implementation of how we could handle source and target branches during hook's init.
 
             @param parameterName
@@ -186,7 +188,7 @@ git push ${target}:${target}
                     Sets the filter callback for values.
                     Closure input is a String representation of a single-line of the command output.
                     
-Returning NON-EMPTY String means the returned value will be shown to the end-user.
+                    Returning NON-EMPTY String means the returned value will be shown to the end-user.
                     Returning EMPTY or NULL means the line will NOT be shown to the end-user.
                     
                     Per example: 
