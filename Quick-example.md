@@ -157,7 +157,7 @@ inv {
 ##### Important note: 
 *INV* enable a more encapsulated ecosystem.  
  In this simple case, we managed to implement a solution who protects critical information.  
- In our case, ```appB``` does not know which credentials or which host is used to deploy. Only ```ÌIS``` knows.
+ In our case, ```appB``` does not know which credentials or which host is used to deploy. Only ```IIS``` knows.
 
 #### Default implementations:
 *INV* comes with default implementations, such as "files (I/O), http, ..."  
