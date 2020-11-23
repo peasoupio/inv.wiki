@@ -14,68 +14,6 @@ Confirmed supported OS'es:
 3. Unix (Freebsd)
 4. MacOS
 
-These are the available options:
-```
-Inv.
-
-Usage:
-  inv (run|syntax) [-d | -x] [-s] [-e <exclude>] <include>...
-  inv repo get [-d | -x] [-s] [-p] [-r] <repoUrl>
-  inv repo run [-d | -x] [-s] [-l] <repoFile>
-  inv repo test [-d | -x] [-s]
-  inv repo create
-  inv composer [-d | -x] [-s]
-  inv init run [-d | -x] [-s] <repoFile>
-  inv init create
-  inv promote [<runIndex>] 
-  inv delta <base> <other>
-  inv graph <base>
-  
-Options:
-  run          Load and execute INV files.
-  syntax       Test the syntax of an INV or REPO file.
-  repo         Create, get, run or test a REPO folder.
-  composer     Start Composer dashboard
-  init         Start Composer dashboard from an REPO file
-               or create an empty Git init repository.
-  promote      Promote a run.txt as the new base.
-  delta        Generate delta between two run files.
-  graph        Generate a graph representation.
-  -d --debug   Debug out. Excellent for troubleshooting.
-  -x --system  Print system troubleshooting messages.
-  -s --secure  Enable the secure mode for script files.
-  -e --exclude Exclude files from loading.
-  -p, --create-parameters
-               Create a parameter file of a REPO file.
-  -r --run     Run a REPO file after getting it.
-  -l --list    Use a list of repo to run.
-  -h --help    Show this screen.
-  
-Parameters:
-  
-  <include>    Indicates the files to include.
-               It is Ant-compatible 
-               (p.e *.groovy, ./**/*.groovy, ...)
-               It is also expandable using a space-separator
-               (p.e myfile1.groovy myfile2.groovy)
-  <exclude>    Indicates the files to exclude.
-               Exclusion is predominant over inclusion
-               It is Ant-compatible 
-               (p.e *.groovy, ./**/*.groovy, ...)
-  <repoUrl>    The REPO remote file location.  
-  <repoFile>   The REPO file location. 
-               The file MUST be existing on the 
-               current file system.
-               Using --list with run, you can use a list
-               of repos. 
-  <runIndex>   The run index whose promotion will be granted.
-               Runs are located inside INV_HOME/.runs/ 
-               By default, it uses the latest successful run
-               location.
-  <base>       Base file location
-  <other>      Other file location
-```
-
 ### Maven
 ```xml
 <dependency>
@@ -109,8 +47,213 @@ ENTRYPOINT ["inv", "run", *"]
 NOTE: The Inv docker image exposes the same options as the pre-generated packages
 
 ### Using INV
-#### By default
-Visit [here](https://github.com/peasoupio/inv/wiki/Quick-example) for a complete and simple example on how to use *INV* using *Groovy*. 
+
+#### Concepts
+Visit [here](https://github.com/peasoupio/inv/wiki/Quick-example) for a complete and simple example on how to use *INV* using *Groovy*.
+
+#### CLI commands and options
+These are the available options:
+```
+Inv.
+
+Usage:
+ inv [-dxs] <command> [<args>...]
+
+Options:
+  -h --help    Show this screen.  
+  -d --debug   Debug out. Excellent for troubleshooting.  
+  -x --system  Print system troubleshooting messages.  
+  -s --secure  Enable the secure mode for script files.  
+
+The subcommands are:
+  run          Load and execute INV files.
+  syntax       Check the syntax of an INV or REPO file.
+  repo         Create, get, run or test a REPO folder.
+  composer     Start Composer dashboard
+  init         Start Composer dashboard from an REPO file
+               or create an empty Git init repository.
+  promote      Promote a run.txt as the new base.
+  delta        Generate delta between two run files.
+  graph        Generate a graph representation.
+
+Environment variables:
+  INV_HOME     Defines the working directory.
+               By default it uses the current folder.
+```
+
+##### `run` command
+```
+Load and execute INV files.
+
+Usage:
+  inv [-dsx] run [--exclude <exclude>] <include>...
+
+Options:
+  -e, --exclude=exclude
+               Indicates the files to exclude.
+               Exclusion is predominant over inclusion
+               It is Ant-compatible 
+               (p.e *.groovy, ./**/*.groovy, ...)
+
+Arguments:
+  <include>    Indicates the files to include.
+               It is Ant-compatible 
+               (p.e *.groovy, ./**/*.groovy, ...)
+               It is also expandable using a space-separator
+               (p.e myfile1.groovy myfile2.groovy)
+```
+
+##### `syntax` command
+```
+Check the syntax of an INV or REPO file.
+
+Usage:
+  inv [-dsx] syntax [--exclude <exclude>] <include>...
+
+Options:
+  -e, --exclude=exclude
+               Indicates the files to exclude.
+               Exclusion is predominant over inclusion
+               It is Ant-compatible 
+               (p.e *.groovy, ./**/*.groovy, ...)
+
+Arguments:
+  <include>    Indicates the files to include.
+               It is Ant-compatible 
+               (p.e *.groovy, ./**/*.groovy, ...)
+               It is also expandable using a space-separator
+               (p.e myfile1.groovy myfile2.groovy)
+```
+
+##### `repo-get` command
+```
+Get a REPO file from an URL address.
+
+Usage:
+  inv [-dsx] repo-get [--run] [--create-parameters] <repoUrl>
+
+Options:
+  -r, --run
+               Run the REPO file after getting it.
+  -c, --create-parameters
+               Create a parameter file of a REPO file.
+
+Arguments:
+  <repoUrl>    The REPO remote file location.
+```
+
+##### `repo-run` command
+```
+Execute a REPO file from.
+
+Usage:
+  inv [-dsx] repo-run [--list] <repoFile>
+
+Options:
+  -l, --list 
+               Use a list of repo to run.
+
+Arguments:
+  <repoFile>   The REPO file location.
+```
+
+##### `repo-test` command
+```
+Test a REPO folder at the current INV_HOME location.
+
+Usage:
+  inv [-dsx] repo-test 
+```
+
+##### `repo-create` command
+```
+Create a new ".inv" REPO folder at the current INV_HOME location.
+
+Usage:
+  inv [-dsx] repo-create
+```
+
+##### `composer` command
+```
+Start Composer at the current INV_HOME location.
+
+Usage:
+  inv [-dsx] composer [-p <port>]
+
+Options:
+  -p, --port=port
+               Sets the listening port
+    
+Environment variables:
+  INV_SSL_KEYSTORE  Sets the SSL keystore location
+  INV_SSL_PASSWORD  Sets the SSL keystore password
+```
+
+##### `init-run` command
+```
+Start Composer using an INIT file.
+
+Usage:
+  inv [-dsx] init-run <repoFile>
+
+Options:
+  -p, --port=port
+               Sets the listening port
+
+Arguments:
+  <repoFile>   The REPO file location.
+    
+Environment variables:
+  INV_SSL_KEYSTORE  Sets the SSL keystore location
+  INV_SSL_PASSWORD  Sets the SSL keystore password
+```
+
+##### `init-create` command
+```
+Create a new INIT folder named <repoName> at the current INV_HOME location.
+
+Usage:
+  inv [-dsx] init-create <repoName>
+
+Arguments:
+  <repoName>   The REPO name.
+```
+
+##### `promote` command
+```
+Promote a run.txt as the new base.
+
+Usage:
+  inv [-dsx] promote [<runIndex>]
+
+Arguments:
+  <runIndex>   The run index whose promotion will be granted.
+               Runs are located inside INV_HOME/.runs/ 
+               By default, it uses the latest successful run
+```
+
+##### `delta` command
+```
+Generate delta between two run files.
+
+Usage:
+  inv [-dsx] delta <base> <other>
+
+Arguments:
+  <base>       Base file location
+  <other>      Other file location
+```
+
+##### `graph` command
+```
+Generate delta between two run files.
+
+Usage:
+  inv [-dsx] graph <base>
+
+Arguments:
+  <base>       Base file location
+```
 
 #### Inside a Java application
 This how you would call Inv from inside a Java/Groovy application:  
