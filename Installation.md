@@ -1,5 +1,6 @@
 ### Prerequisites  
-JDK 8 or higher
+JDK 11 or higher
+Groovy 3.0.7 or higher (mostly installed/updated automatically)
 
 ### Pre-generated packages
 

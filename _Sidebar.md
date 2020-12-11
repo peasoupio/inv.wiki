@@ -9,6 +9,7 @@
     * [Groovy REPO syntax](https://github.com/peasoupio/inv/wiki/REPO-groovy-syntax)
     * [Yaml REPO syntax](https://github.com/peasoupio/inv/wiki/REPO-yaml-syntax)
     * [REPO file structure](https://github.com/peasoupio/inv/wiki/REPO-file-structure)
+    * [Unit testing](https://github.com/peasoupio/inv/wiki/Unit-testing)
   * [Composer settings file](https://github.com/peasoupio/inv/wiki/Composer-Settings-file)
   * [Composer parameter file](https://github.com/peasoupio/inv/wiki/Composer-Parameter-file)
 * Best-practices
