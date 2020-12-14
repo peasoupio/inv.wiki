@@ -174,32 +174,37 @@ Here's our example above using the command-line utility:
 git clone https://github.com/peasoupio/inv.git
 inv run examples/githubHomepage/vars/*.groovy
 ```
-> Make sure `mvn` is installed and available
+> **IMPORTANT**: Make sure `mvn` is installed and available
 
 This command would generate the following output:   
 ```
-[INV] file: ./example/githubHomepage/appA.groovy
-[INV] file: ./example/githubHomepage/appB.groovy
-[INV] file: ./example/githubHomepage/iis.groovy
-[INV] file: ./example/githubHomepage/kubernetes.groovy
-[INV] file: ./example/githubHomepage/serverA.groovy
-[INV] file: ./example/githubHomepage/serverB.groovy
+[INV] ---- [DIGEST] opened ----
+[INV] [undefined] [../vars/appA.groovy] [appA]
+[INV] [undefined] [../vars/appB.groovy] [appB]
+[INV] [undefined] [../vars/iis.groovy] [iis]
+[INV] [undefined] [../vars/kubernetes.groovy] [Kubernetes]
+[INV] [undefined] [../vars/serverA.groovy] [ServerA]
+[INV] [undefined] [../vars/serverB.groovy] [ServerB]
 [INV] ---- [DIGEST] started ----
 [INV] ---- [DIGEST] #1 (state=RUNNING) ----
-[INV] [ServerA] => [BROADCAST] [Server] [name:server-a]
 [INV] [ServerB] => [BROADCAST] [Server] [name:server-b]
+[INV] [ServerA] => [BROADCAST] [Server] [name:server-a]
 [INV] ---- [DIGEST] #2 (state=RUNNING) ----
 [INV] [iis] => [REQUIRE] [Server] [name:server-a]
-[INV] [iis] => [BROADCAST] [IIS] undefined
 [INV] [Kubernetes] => [REQUIRE] [Server] [name:server-a]
-[INV] [Kubernetes] => [BROADCAST] [Kubernetes] undefined
+[INV] [iis] => [BROADCAST] [IIS] undefined
 Installing service kubectl on 10.22.99.999
+[INV] [Kubernetes] => [BROADCAST] [Kubernetes] undefined
 [INV] ---- [DIGEST] #3 (state=RUNNING) ----
-[INV] [appA] => [REQUIRE] [Kubernetes] undefined
 [INV] [appB] => [REQUIRE] [IIS] undefined
+[INV] [appA] => [REQUIRE] [Kubernetes] undefined
 Pod my-mod-for-app-3 has been installed
 IIS webapp my-web-app has been deployed
+[INV] [appA] => [BROADCAST] [App] [id:AppA]
+[INV] [appB] => [BROADCAST] [App] [id:AppB]
 [INV] ---- [DIGEST] completed ----
+[INV] Completed INV(s): 6
+[INV] Uncompleted INV(s): 0
 ```
 
 By reading the output log, without having the fine details, we can determine:
@@ -341,5 +346,4 @@ my-webservice-id has been broadcast
 After each run, in the run folder (p.e `./runs/10/`), a "reports" is created.    
 In the reports folder, INV writes a markdown file (.md) for every INV file read.  
 You can provide your own comments by using the `markdown` method.  
-Go [check the INV synthax for more details](https://github.com/peasoupio/inv/wiki/INV-syntax).
-![Reports folder with markdown files](images/markdown.png "Reports folder with markdown files") 
+Go 

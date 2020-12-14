@@ -2,10 +2,11 @@
 
 This step allow you to select (or un-select) with INV you want to work with.  
 There are three ways to select INV(s):
+* Tags
 * INV
-* broadcast
+* Broadcast
 * REPO
-> 'Owners' and 'Broadcasts' are only available when a 'run.txt' is present when Composer has booted.
+> 'INV' and 'Broadcasts' are only available when a 'run.txt' is present when Composer has booted.
 > 'REPO' is always available
 > When a 'run.txt' is present, 'INV' is the default view.
 

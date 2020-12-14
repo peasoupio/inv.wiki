@@ -47,6 +47,7 @@ These are all valid questions that require a valid answer. Automated processes t
 
 ## Cool, but how?
 Inv uses Groovy since it's the best suitable for DSL programming. DSL allows easy to understand scripts to develop and shared amongst your colleagues from different backgrounds. It also allows you to define your own data and callback structure without any other tool or framework. This is the key factor that made Groovy the most suitable.  
+  
 **New 2020-07-12!** Inv does support YAML files. Using the same mechanism as Groovy script files, with a little bit less features, YAML ease the learning curve for non-*Java-like* programmers. [Take a look](https://github.com/peasoupio/inv/wiki/INV-yaml-syntax).  
 
 

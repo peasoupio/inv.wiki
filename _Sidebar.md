@@ -2,6 +2,7 @@
 * [Quick example](https://github.com/peasoupio/inv/wiki/Quick-example)
 * How-to
   * [Installation](https://github.com/peasoupio/inv/wiki/Installation)
+  * [Compile](https://github.com/peasoupio/inv/wiki/Compile)
   * INV
     * [Groovy INV syntax](https://github.com/peasoupio/inv/wiki/INV-groovy-syntax)
     * [Yaml INV syntax](https://github.com/peasoupio/inv/wiki/INV-yaml-syntax)
@@ -22,4 +23,4 @@
     * [Configure](https://github.com/peasoupio/inv/wiki/Configure-step)
     * [Install](https://github.com/peasoupio/inv/wiki/Install-step)
     * [Review](https://github.com/peasoupio/inv/wiki/Review-step)
-    * [Promote](https://github.com/peasoupio/inv/wiki/Promote-step)
+    * 
