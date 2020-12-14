@@ -23,4 +23,4 @@
     * [Configure](https://github.com/peasoupio/inv/wiki/Configure-step)
     * [Install](https://github.com/peasoupio/inv/wiki/Install-step)
     * [Review](https://github.com/peasoupio/inv/wiki/Review-step)
-    * 
+    * [Promote](https://github.com/peasoupio/inv/wiki/Promote-step)
