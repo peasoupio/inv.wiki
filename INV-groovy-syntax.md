@@ -21,6 +21,15 @@ This is the syntax for implementing an *INV*:
 debug("My message")
 
 /**
+    Fetch a remote REPO file, process it and add its content to the current execution.
+
+    @optional
+    @type String
+    @default None, a value is required
+*/
+get("URL")
+
+/**
     Creates a new INV object to be processed.
     
     @optional
@@ -188,10 +197,10 @@ inv {
         @default None, the value required
     
         @param id
-            Sets the unique identifier.             
+                Sets the unique identifier.             
     
-            @type Object, Map, Closure
-            @default By default, identifier uses the String "undefined".
+                @type Object, Map, Closure
+                @default By default, identifier uses the String "undefined".
     */
     require { MyRequireStatement }
     require { MyRequireStatement("myFirstId") }
