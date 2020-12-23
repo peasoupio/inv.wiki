@@ -8,6 +8,9 @@ Here's a list of the missing features:
 
 This is the syntax for implementing an *INV*:  
 ```yaml
+get:
+  # Equivalent to the Groovy DSL 'get()'
+  - my url...
 inv:
     # Equivalent to the Groovy DSL 'inv.name()'
   - name: my-inv
