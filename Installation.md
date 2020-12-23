@@ -20,7 +20,7 @@ Confirmed supported OS'es:
 <dependency>
     <groupId>io.peasoup</groupId>
     <artifactId>inv</artifactId>
-    <version>0.6-beta-SNAPSHOT</version>
+    <version>0.7-beta-SNAPSHOT</version>
 </dependency>
 ```
 (NOTE : Snapshots need to be downloaded from this repository: https://oss.sonatype.org/content/repositories/snapshots/) 
