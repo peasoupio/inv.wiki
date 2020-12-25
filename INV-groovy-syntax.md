@@ -211,7 +211,7 @@ inv {
         Defines a requirement statement for which the broadcast "response" is automatically avaiable by 
         calling a property.
         You may use the 'into' option with others, such as 'using'.        
-        By convention, the name of the property should starts with an '$' symbol. 
+        By convention, the name of the property should starts with a lowercase preceded by the '$' character. 
         You may also use the property to chain statements. 
 
         Per example:
@@ -233,8 +233,8 @@ inv {
     
         @optional
         @type String
-        @default Yes, it uses the statement's name with a preceding '$'.
-                 Per example "require { Something }", would give '$Something'. 
+        @default Yes, it uses the statement's name, with its first letter lowercase and a preceding '$'.
+                 Per example "require { Something }", would give '$something'. 
                  It is case sensitive 
     */ 
     require { MyRequireStatement } into "$myResponse"
