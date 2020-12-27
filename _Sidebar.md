@@ -6,9 +6,8 @@
   * Syntax
     * [Groovy INV syntax](https://github.com/peasoupio/inv/wiki/INV-groovy-syntax)
     * [Yaml INV syntax](https://github.com/peasoupio/inv/wiki/INV-yaml-syntax)
-  * Best practices
-    * [Files](https://github.com/peasoupio/inv/wiki/INV-bestpractices-files)
-    * [Signatures wrapping](https://github.com/peasoupio/inv/wiki/INV-bestpractices-signatures-wrapping)
+  * [Best practices](https://github.com/peasoupio/inv/wiki/INV-bestpractices)
+  * [Signatures wrapping](https://github.com/peasoupio/inv/wiki/INV-signatures-wrapping)
 * REPO
   * Syntax
     * [Groovy REPO syntax](https://github.com/peasoupio/inv/wiki/REPO-groovy-syntax)

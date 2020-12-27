@@ -1,4 +1,3 @@
-Here is a quick reminder of INV files best practices:
 #### Only one INV object per file
 To avoid more complexity, you should always keep yourself to 1 INV object.
 
