@@ -75,7 +75,7 @@ inv {
 }
 ```
 
- ```groovy
+```groovy
 // Ok
 inv {
     ...
@@ -103,9 +103,6 @@ inv {
 }
 ```
 
-
-```
-
 #### Use 'need' and 'publish' suffix for delegated (or shared) broadcast and require statement
 It may seem strange, but an arbitrary convention is better than no convention.
 Delegated (or shared) statements are a necessity for a complete ecosystem, but they are more difficult to maintain than a regular statement.
@@ -119,7 +116,7 @@ Suffixes 'require' and 'broadcast' are not recommended to distinguish more easil
 
 ###### Broadcast
 Ok:  
- ```groovy
+```groovy
 inv {
     ...
     broadcast { Something } using {
@@ -147,7 +144,7 @@ inv {
 
 ###### Require
 Ok:  
- ```groovy
+```groovy
 inv {
     ...
     broadcast { Something } using {
