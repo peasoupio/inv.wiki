@@ -47,7 +47,7 @@ By convention,
 
 The suffixes 'require' and 'broadcast' are not **not recommended** since it is harder for consumers to guess who will eventually owns the statements.
 
- ```groovy
+```groovy
 // Ok
 inv {
     ...
