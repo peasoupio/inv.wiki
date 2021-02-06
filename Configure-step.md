@@ -8,7 +8,7 @@ Take a look at the [REPO Syntax](https://github.com/peasoupio/inv/wiki/REPO-synt
 ### Edit parameters
 ![Composer step choose INV detail](images/composer/configureEdit.png "Composer step configure edit")
 
-Upon saving, each value are saved within a JSON file file (at `INV_HOME/parameters` location).  
+Upon saving, each value are saved within a JSON file (at `INV_HOME/parameters` location).  
 Each JSON file uses the REPO filename as its name.    
 [Here](https://github.com/peasoupio/inv/wiki/Composer-Parameter-file) is how the JSON file is defined.  
 
