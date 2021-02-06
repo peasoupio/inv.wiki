@@ -266,7 +266,7 @@ inv {
             @type String
             @default None, a value is required
         */
-        markdown "My markdown description"
+        markdown "My **markdown** description"
     
         /**
             Indicates if this requirement is allowed to unbloat.
@@ -283,34 +283,44 @@ inv {
         unbloatable Boolean
     
         /**
-            Indicates if this requirement statement uses the default call of the matching broadcast. 
-            By default, true.
-    
-            You would want to disable defaults in case a where a broadcast response covers multiple contexts in which you would consume specific files.
+            Indicates if this statement uses the default value of the matching broadcast. 
+         
             Per example:
                 inv.MyGenericBroadcast using {
                     ready {[
                         $: {
-                            return path.listFiles() <---
-                        }   
+                            return path.listFiles()
+                        },
+                        listFiles: { path -> 
+                            ...
+                        }
+         
                     ]}
                 }
+            Enabling "defaults" would return the value from "$".
+            Disabling "defaults" would return the encapsulating object, thus making "listFiles" available.
+
             
             @optional
             @type Boolean
-            @default None, a value is required
+            @default Yes, value is "true"
         */
         defaults Boolean
   
         /**
             Defines a callback when the requirement statement is met.
             
-            Within the callback, property 'response' and 'resolvedBy' are available.        
-            response: An object reference to methods and/or properties made available by the matching broadcast statement. 
-            resolvedBy: The name of the matching broadcast.
+            Here's the available properties within the callback:
         
-            Upon calling a method from a response, EVERY broadcast or require made are assigned to THIS INV and not from the matching broadcast.
-            In other words, each response methods DELEGATE it's context to its consumer.
+                - response: (Object) An object reference to methods and/or properties available by the matching broadcast statement. 
+            
+                - resolvedBy: (String) The name of the matching broadcast.
+
+            Here's the available methods within the callbackL
+
+                - response(): (Object) The raw value of the broadcast response object.
+        
+            IMPORTANT: When calling a method from a response, ALL delegated statements (broadcast or require) are made by the calling (this) INV - not by the broadcast's INV.
 
             @optional
             @type Closure

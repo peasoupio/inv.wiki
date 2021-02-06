@@ -263,17 +263,16 @@ Arguments:
 This how you would call Inv from inside a Java/Groovy application:  
 ###### MyJavaClass.java
 ```java
-import io.peasoup.inv.run.InvHandler;
-import io.peasoup.inv.run.InvInvoker;
+import io.peasoup.inv.run.InvExecutor;
 
 import java.io.File;
 
 public class MyJavaClass {
 
-    void startInv() {
-        InvExecuter executor = new InvExecutor();
-        InvInvoker.invoke(new InvHandler(executer), new File("my-inv-script-file"));
-    
+    void start() {
+        InvExecutor executor = new InvExecutor();
+        executor.addClass(new File("my-inv-script-file"));
+
         // Does the actual processing
         executor.execute();
     }

@@ -1,4 +1,4 @@
-**INV** is using Maven. The repository is meant to be self-sufficient and does not require external components, excepts compiling tool, such as JDK, node/npm, etc. 
+**INV** is using Maven. The repository is meant to be self-sufficient and does not require external components, except compiling tool, such as JDK, node/npm, etc. 
 
 #### Known issues (Windows)
 
