@@ -21,13 +21,13 @@ This is the syntax for implementing an *INV*:
 debug("My message")
 
 /**
-    Fetch a remote REPO file, process it and add its content to the current execution.
+    Load a remote REPO file and add its INVs into the current execution.
 
     @optional
     @type String
     @default None, a value is required
 */
-get("URL")
+load("URL")
 
 /**
     Creates a new INV object to be processed.
@@ -63,7 +63,7 @@ inv {
         @type String
         @default None, a value is required
     */
-    markdown "My markdown description"
+    markdown "My **markdown** description"
 
     /**
         Determines if this INV should be in the first position when digestion occurs.

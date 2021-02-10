@@ -8,8 +8,8 @@ Here's a list of the missing features:
 
 This is the syntax for implementing an *INV*:  
 ```yaml
-get:
-  # Equivalent to the Groovy DSL 'get()'
+load:
+  # Equivalent to the Groovy DSL 'load()'
   - my url...
 inv:
     # Equivalent to the Groovy DSL 'inv.name()'
@@ -17,6 +17,9 @@ inv:
 
     # Equivalent to the Groovy DSL 'inv.path()'
     path: myPath
+
+    # Equivalent to the Groovy DSL 'inv.markdown()'
+    mardown: My **markdown** description
 
     # Equivalent to the Groovy DSL 'inv.tags()'
     tags:
@@ -36,7 +39,7 @@ inv:
           id: myId
 
           # Equivalent to the Groovy DSL 'inv.require().using().markdown()'
-          mardown: *My* markdown
+          mardown: My **markdown** description
 
           # Equivalent to the Groovy DSL 'inv.broadcast().using().ready()'
           ready: |
@@ -55,7 +58,7 @@ inv:
           id: myId
 
           # Equivalent to the Groovy DSL 'inv.require().using().markdown()'
-          mardown: *My* markdown
+          mardown: My **markdown** description
 
           # Equivalent to the Groovy DSL 'inv.require().using().defaults()'
           defaults: true
